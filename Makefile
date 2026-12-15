@@ -169,3 +169,8 @@ sta: scripts/cmxm_sta.tcl scripts/cmxm_constraints.tcl
 	    FILENAME == "pt.log" && /^CMXM_STA_DONE$$/ { done++ } \
 	    FILENAME == "sweep.csv" { print; if (FNR > 1) { rows++; if (NF != 10 || $$6 !~ /^(MET|VIOLATED)$$/) bad = 1 } } \
 	    END { if (bad || done != 1 || !n || rows != n) { print "时序扫描失败，请检查 pt.log 和 sweep.csv"; exit 1 } }' $$files
+
+.PHONY: power
+power: export PERIOD_PS ?= 4000
+power: scripts/cmxm_power.sh scripts/cmxm_power.tcl scripts/cmxm_constraints.tcl tb/cmxm_power_tb.sv
+	@bash $<

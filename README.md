@@ -21,9 +21,12 @@ redwood_cmxm/
 │   └── cmxm_fifos.sv      # 4 种实际 FIFO 配置
 ├── scripts/
 │   ├── cmxm_lint.tcl
-│   ├── cmxm_constraints.tcl  # 综合与时序共用约束
+│   ├── cmxm_constraints.tcl  # 综合、时序与功耗共用约束
 │   ├── cmxm_dc.tcl
-│   └── cmxm_sta.tcl
+│   ├── cmxm_sta.tcl
+│   ├── cmxm_power.sh
+│   ├── cmxm_power.tcl
+│   └── nangate45_models.py
 ├── rtl/
 │   ├── cmxm_pkg.sv
 │   ├── cmxm_fifo.sv
@@ -34,6 +37,7 @@ redwood_cmxm/
 └── tb/
     ├── cmxm_model.py      # 位精确 Golden Model + 描述符打包 + 512KB CMEM 模型
     ├── cmxm_protocol_sva.sv  # 仿真专用协议断言
+    ├── cmxm_power_tb.sv  # 门级功耗场景与数据检查
     ├── test_cmxm.py       # Driver / Monitor / Scoreboard 和 5 个基础用例
     ├── test_cmxm_extra.py # 请求时序、边界、复位、地址和队列饱和等 7 个扩展用例
     ├── test_cmxm_perf.py  # 独立性能测试
