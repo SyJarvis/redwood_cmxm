@@ -20,6 +20,7 @@ redwood_cmxm/
 └── tb/
     ├── cmxm_model.py      # 位精确 Golden Model + 描述符打包 + 512KB CMEM 模型
     ├── test_cmxm.py       # Driver / Monitor / Scoreboard 和 5 个基础用例
+    ├── test_cmxm_extra.py # 请求时序、边界、复位、地址和队列饱和等 7 个扩展用例
     └── check_results.py   # 核对 XML 用例清单和执行结果
 ```
 
@@ -38,11 +39,11 @@ make                     # 等同于 make regression
 make check               # 仅复查当前 results.xml
 ```
 
-全量回归每次重新仿真，核对 5 个用例名。XML 缺失、无效、用例遗漏、重复、失败、报错或跳过都会使命令返回非零。修改用例清单时同步更新 `tb/check_results.py`。
+全量回归每次重新仿真，核对 12 个用例名。XML 缺失、无效、用例遗漏、重复、失败、报错或跳过都会使命令返回非零。修改用例清单时同步更新 `tb/check_results.py`。
 
 ```bash
 make MODULE=test_cmxm TESTCASE=test_vp01_corner_shapes
-make WAVES=1 MODULE=test_cmxm TESTCASE=test_vp02_arithmetic_extremes
+make WAVES=1 MODULE=test_cmxm_extra TESTCASE=test_b_request_timing
 make COV=1 regression
 make cov_report          # Verilator 逐行标注输出至 cov_annotated/
 ```

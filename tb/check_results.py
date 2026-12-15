@@ -12,6 +12,15 @@ TESTS = {
         "test_vp04_random_backpressure_stress",
         "test_vp05_back_to_back_mixed_modes",
     },
+    "test_cmxm_extra": {
+        "test_b_request_timing",
+        "test_vp01_all_edges",
+        "test_vp02_max_k_dot",
+        "test_reset_with_inflight_read",
+        "test_reset_with_blocked_drain",
+        "test_full_address_ranges",
+        "test_vp06_queue_saturation",
+    },
 }
 
 

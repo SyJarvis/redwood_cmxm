@@ -13,7 +13,7 @@ VERILOG_SOURCES += $(CURDIR)/rtl/cmxm_ctrl.sv
 VERILOG_SOURCES += $(CURDIR)/rtl/cmxm_top.sv
 
 TOPLEVEL = cmxm_top
-MODULE = test_cmxm
+MODULE = test_cmxm,test_cmxm_extra
 export PYTHONPATH := $(CURDIR)/tb:$(PYTHONPATH)
 export PYTHONIOENCODING := utf-8
 
