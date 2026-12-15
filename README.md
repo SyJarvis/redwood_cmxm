@@ -4,6 +4,7 @@
 
 CMXM（Core Matrix Multiply Engine）是 Redwood 单个 Tile 内的矩阵计算引擎。V1 复用一套 $8 \times 8$ INT8 乘加阵列，支持 Prefill 阶段的脉动阵列 GEMM 和单 Batch Decode 阶段的并行 GEMV。
 
+- [V1 研究结论与验证记录](docs/cmxm_v1_summary.md)汇总设计取舍与单图核对结果。[ResNet-18 协同计算方案](docs/cmxm_resnet18.md)说明 CPU 与 CMXM 的分工，另有[方案 PDF](output/pdf/cmxm-resnet18.pdf)。
 - [评审版 PDF](output/pdf/cmxm-v1-review.pdf) 用 8 页概括架构取舍、400 MHz 候选方案和 500 MHz 的时序瓶颈。
 - [架构研究](docs/cmxm_architecture.md)解释两种模式如何复用阵列。接口、描述符和数据布局见[规格书](docs/cmxm_spec.md)。
 - [性能评估](docs/cmxm_evaluation.md)分析吞吐量和瓶颈。例如 `M×N×K = 1×64×4096` 且无反压时，从任务握手到末次输出握手，GEMV 用 4146 拍，GEMM 用 32914 拍。计时口径见[单任务基准](docs/cmxm_performance.md)。
@@ -14,6 +15,8 @@ redwood_cmxm/
 ├── Makefile
 ├── requirements.txt
 ├── docs/
+│   ├── cmxm_v1_summary.md
+│   ├── cmxm_resnet18.md
 │   ├── cmxm_spec.md
 │   ├── cmxm_architecture.md
 │   ├── cmxm_verification.md
@@ -28,6 +31,9 @@ redwood_cmxm/
 │   ├── cmxm_control.sv    # 控制与预取
 │   ├── cmxm_tasks.sv      # 任务数量、顺序及完成时序
 │   └── cmxm_fifos.sv      # 4 种实际 FIFO 配置
+├── output/pdf/
+│   ├── cmxm-v1-review.pdf
+│   └── cmxm-resnet18.pdf
 ├── scripts/
 │   ├── cmxm_lint.tcl
 │   ├── cmxm_constraints.tcl  # 综合、时序与功耗共用约束

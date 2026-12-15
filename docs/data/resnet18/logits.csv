@@ -1,0 +1,1001 @@
+index,label,fp32_bits,cpu_w8a8_bits,verilator_w8a8_bits,vcs_w8a8_bits
+0,tench,c04d4c3e,c0589178,c0589178,c0589178
+1,goldfish,c0489aad,c054d595,c054d595,c054d595
+2,great white shark,c047c80a,c04bf925,c04bf925,c04bf925
+3,tiger shark,c0251f90,c0272903,c0272903,c0272903
+4,hammerhead,c0002255,c00dea6c,c00dea6c,c00dea6c
+5,electric ray,c05ba3a1,c06d54e8,c06d54e8,c06d54e8
+6,stingray,c06c6a8a,c06e61d5,c06e61d5,c06e61d5
+7,cock,bf819bfc,bf6ec2c4,bf6ec2c4,bf6ec2c4
+8,hen,bfc9ccc3,bfc37de6,bfc37de6,bfc37de6
+9,ostrich,3ea88d69,3ee982d3,3ee982d3,3ee982d3
+10,brambling,be90ae20,be077d22,be077d22,be077d22
+11,goldfinch,c077fac5,c0738a82,c0738a82,c0738a82
+12,house finch,3fef4ecf,3ffb662d,3ffb662d,3ffb662d
+13,junco,c04540c4,c03b5d10,c03b5d10,c03b5d10
+14,indigo bunting,c045d554,c0438f45,c0438f45,c0438f45
+15,robin,bf8e4f99,bf8e198d,bf8e198d,bf8e198d
+16,bulbul,c01641d5,c00ada8c,c00ada8c,c00ada8c
+17,jay,c086f64b,c0841ef1,c0841ef1,c0841ef1
+18,magpie,c09c6f8b,c098609a,c098609a,c098609a
+19,chickadee,bfd8fe1f,bfa4d29e,bfa4d29e,bfa4d29e
+20,water ouzel,c04cb612,c0449a85,c0449a85,c0449a85
+21,kite,c00048cf,bffcadce,bffcadce,bffcadce
+22,bald eagle,c05c1da3,c05d281c,c05d281c,c05d281c
+23,vulture,bf61df6b,bf633e77,bf633e77,bf633e77
+24,great grey owl,404109f1,40448198,40448198,40448198
+25,European fire salamander,b8ef8900,3d98c4ab,3d98c4ab,3d98c4ab
+26,common newt,bddcffcf,bdf4126b,bdf4126b,bdf4126b
+27,eft,bfc9e319,bfc7d49e,bfc7d49e,bfc7d49e
+28,spotted salamander,bf9519a5,bf93fb3c,bf93fb3c,bf93fb3c
+29,axolotl,3ed36975,3ec4cc36,3ec4cc36,3ec4cc36
+30,bullfrog,4016b421,40145d8f,40145d8f,40145d8f
+31,tree frog,3ff22620,3fe423e2,3fe423e2,3fe423e2
+32,tailed frog,4063b456,405d221e,405d221e,405d221e
+33,loggerhead,be33c780,beb46460,beb46460,beb46460
+34,leatherback turtle,3e12cce2,3d30ccca,3d30ccca,3d30ccca
+35,mud turtle,bf39dc37,bf42209b,bf42209b,bf42209b
+36,terrapin,3fccff5b,3fc8f0a0,3fc8f0a0,3fc8f0a0
+37,box turtle,3f9c7c08,3f94f282,3f94f282,3f94f282
+38,banded gecko,40251137,401bbff7,401bbff7,401bbff7
+39,common iguana,3f961022,3fa5b6dc,3fa5b6dc,3fa5b6dc
+40,American chameleon,bff373e6,bfe57bc7,bfe57bc7,bfe57bc7
+41,whiptail,401a3be6,401a771c,401a771c,401a771c
+42,agama,c010d652,c01442d4,c01442d4,c01442d4
+43,frilled lizard,bf1a840e,bf4f1315,bf4f1315,bf4f1315
+44,alligator lizard,3f9d0e12,3f9be357,3f9be357,3f9be357
+45,Gila monster,3ee762e7,3f1063b0,3f1063b0,3f1063b0
+46,green lizard,c011c2dd,c00b83df,c00b83df,c00b83df
+47,African chameleon,3fa118e8,3f988dd9,3f988dd9,3f988dd9
+48,Komodo dragon,bfc3b2d2,bfc76ea7,bfc76ea7,bfc76ea7
+49,African crocodile,400de111,4010ad5c,4010ad5c,4010ad5c
+50,American alligator,3f9b30dd,3f9e74ef,3f9e74ef,3f9e74ef
+51,triceratops,3ffc254c,3fe1bc79,3fe1bc79,3fe1bc79
+52,thunder snake,bff4670f,bffda0cd,bffda0cd,bffda0cd
+53,ringneck snake,c091ace8,c0912d65,c0912d65,c0912d65
+54,hognose snake,bebbf78a,be86216f,be86216f,be86216f
+55,green snake,c06ebb5f,c06a8ab8,c06a8ab8,c06a8ab8
+56,king snake,c016ffa4,c0100b25,c0100b25,c0100b25
+57,garter snake,bff6c38d,bfeb0f32,bfeb0f32,bfeb0f32
+58,water snake,c03df8f7,c04053f8,c04053f8,c04053f8
+59,vine snake,bfcb463c,bfcfca0b,bfcfca0b,bfcfca0b
+60,night snake,3f3e4f5b,3f4d3ad0,3f4d3ad0,3f4d3ad0
+61,boa constrictor,3fca2609,3fd605b5,3fd605b5,3fd605b5
+62,rock python,3fa34ac8,3fa2f831,3fa2f831,3fa2f831
+63,Indian cobra,c004fabe,c008e27f,c008e27f,c008e27f
+64,green mamba,c0351145,c035c104,c035c104,c035c104
+65,sea snake,c035bc08,c035b387,c035b387,c035b387
+66,horned viper,40458d20,404470ef,404470ef,404470ef
+67,diamondback,3f82c561,3f89ceb4,3f89ceb4,3f89ceb4
+68,sidewinder,3fb01bb6,3fb1a664,3fb1a664,3fb1a664
+69,trilobite,be5c4fa5,be64e682,be64e682,be64e682
+70,harvestman,bf9bb2d8,bfa88e8e,bfa88e8e,bfa88e8e
+71,scorpion,bedc7a0f,bed7f1b4,bed7f1b4,bed7f1b4
+72,black and gold garden spider,be7d5406,be6253cb,be6253cb,be6253cb
+73,barn spider,40303f7a,4034b027,4034b027,4034b027
+74,garden spider,3fe8ea52,3ffcd3f6,3ffcd3f6,3ffcd3f6
+75,black widow,c0491948,c049bcc8,c049bcc8,c049bcc8
+76,tarantula,403701a6,404132e7,404132e7,404132e7
+77,wolf spider,40256c7d,40350ec7,40350ec7,40350ec7
+78,tick,bd73a810,be4553cb,be4553cb,be4553cb
+79,centipede,c00ebb82,c006894d,c006894d,c006894d
+80,black grouse,c02548cc,c02a4d64,c02a4d64,c02a4d64
+81,ptarmigan,c083eb28,c08344bb,c08344bb,c08344bb
+82,ruffed grouse,3f86da57,3f923799,3f923799,3f923799
+83,prairie chicken,bf3c4750,bf34df90,bf34df90,bf34df90
+84,peacock,c0ac0b28,c0aabde4,c0aabde4,c0aabde4
+85,quail,c0310a1d,c02817a9,c02817a9,c02817a9
+86,partridge,bf988914,bf9a6c3c,bf9a6c3c,bf9a6c3c
+87,African grey,3f90f9a5,3fa73cc3,3fa73cc3,3fa73cc3
+88,macaw,3e35e5a6,3e9ade3c,3e9ade3c,3e9ade3c
+89,sulphur-crested cockatoo,c06a5cb1,c05f55ac,c05f55ac,c05f55ac
+90,lorikeet,bff0b842,bfed69c9,bfed69c9,bfed69c9
+91,coucal,c0fa929c,c0fb2a91,c0fb2a91,c0fb2a91
+92,bee eater,c0839869,c0813008,c0813008,c0813008
+93,hornbill,bfdbab07,bfcd0544,bfcd0544,bfcd0544
+94,hummingbird,40119101,40248478,40248478,40248478
+95,jacamar,c04f38ab,c04c6a1b,c04c6a1b,c04c6a1b
+96,toucan,c021a498,c01d2e72,c01d2e72,c01d2e72
+97,drake,c067561c,c065b3b0,c065b3b0,c065b3b0
+98,red-breasted merganser,c00f69cc,c0127c09,c0127c09,c0127c09
+99,goose,c0ae51a5,c0b18617,c0b18617,c0b18617
+100,black swan,c012a6dc,c014719c,c014719c,c014719c
+101,tusker,c0a990ae,c0ae4b21,c0ae4b21,c0ae4b21
+102,echidna,bff206bd,bff9aea2,bff9aea2,bff9aea2
+103,platypus,40672f69,405eda03,405eda03,405eda03
+104,wallaby,3f5d5773,3f81650e,3f81650e,3f81650e
+105,koala,4003d7ac,400d9695,400d9695,400d9695
+106,wombat,40286e8b,40274b06,40274b06,40274b06
+107,jellyfish,c05c2f31,c0669480,c0669480,c0669480
+108,sea anemone,c0555dd6,c05a021c,c05a021c,c05a021c
+109,brain coral,c070d0f0,c07116dc,c07116dc,c07116dc
+110,flatworm,beb155c3,bebd4624,bebd4624,bebd4624
+111,nematode,bee6d6b3,bececa35,bececa35,bececa35
+112,conch,405cd2e4,405df0c9,405df0c9,405df0c9
+113,snail,3e41d244,3e192733,3e192733,3e192733
+114,slug,3ed46004,3f0050a7,3f0050a7,3f0050a7
+115,sea slug,c044d009,c04ede5f,c04ede5f,c04ede5f
+116,chiton,3e8f5a98,3ea24d1d,3ea24d1d,3ea24d1d
+117,chambered nautilus,bfc17703,bfcdfe39,bfcdfe39,bfcdfe39
+118,Dungeness crab,bec92b87,bf06a13a,bf06a13a,bf06a13a
+119,rock crab,c00f7b78,c017acde,c017acde,c017acde
+120,fiddler crab,bf9b6f13,bfac1815,bfac1815,bfac1815
+121,king crab,3d87672b,bd091f4d,bd091f4d,bd091f4d
+122,American lobster,401901ab,401a3d85,401a3d85,401a3d85
+123,spiny lobster,bdc8d968,bdcb0256,bdcb0256,bdcb0256
+124,crayfish,3ed15f76,3ef835d6,3ef835d6,3ef835d6
+125,hermit crab,4059122f,405c1c67,405c1c67,405c1c67
+126,isopod,be87cc37,bef79556,bef79556,bef79556
+127,white stork,c0e2b7f4,c0e45764,c0e45764,c0e45764
+128,black stork,c0cfe4aa,c0d0473e,c0d0473e,c0d0473e
+129,spoonbill,c0933ca9,c0922203,c0922203,c0922203
+130,flamingo,c092af66,c0923903,c0923903,c0923903
+131,little blue heron,c0d23214,c0d1f585,c0d1f585,c0d1f585
+132,American egret,c0cb4f7c,c0cc1484,c0cc1484,c0cc1484
+133,bittern,c021b247,c01bcf6d,c01bcf6d,c01bcf6d
+134,crane bird,c0b8a9d9,c0b8953d,c0b8953d,c0b8953d
+135,limpkin,c0dd07d6,c0dea854,c0dea854,c0dea854
+136,European gallinule,c0860b46,c0886887,c0886887,c0886887
+137,American coot,c05fdbc5,c05cbd23,c05cbd23,c05cbd23
+138,bustard,c06d39bb,c067f203,c067f203,c067f203
+139,ruddy turnstone,bfbb387e,bfae6c38,bfae6c38,bfae6c38
+140,red-backed sandpiper,be59a065,bdbb3e3e,bdbb3e3e,bdbb3e3e
+141,redshank,c08f0ade,c08e8388,c08e8388,c08e8388
+142,dowitcher,c051426e,c04fefef,c04fefef,c04fefef
+143,oystercatcher,c0a53597,c0a7dad8,c0a7dad8,c0a7dad8
+144,pelican,c08e4afd,c08bf131,c08bf131,c08bf131
+145,king penguin,c08204d4,c0840637,c0840637,c0840637
+146,albatross,c0984120,c0994c1c,c0994c1c,c0994c1c
+147,grey whale,bfaf9e20,bfbc965c,bfbc965c,bfbc965c
+148,killer whale,c09e9a20,c0a48496,c0a48496,c0a48496
+149,dugong,c07777f8,c080b30b,c080b30b,c080b30b
+150,sea lion,3f55a54e,3f68876e,3f68876e,3f68876e
+151,Chihuahua,409e1149,409d7da4,409d7da4,409d7da4
+152,Japanese spaniel,bc91ad39,bd9662e3,bd9662e3,bd9662e3
+153,Maltese dog,bf1ebe6d,bf437a06,bf437a06,bf437a06
+154,Pekinese,4010d5ab,4013857b,4013857b,4013857b
+155,Shih-Tzu,407bd659,40835775,40835775,40835775
+156,Blenheim spaniel,3f3b9fbb,3f3e9195,3f3e9195,3f3e9195
+157,papillon,3f845105,3f884b26,3f884b26,3f884b26
+158,toy terrier,4081806b,4082428e,4082428e,4082428e
+159,Rhodesian ridgeback,3f8e4e4b,3f84a590,3f84a590,3f84a590
+160,Afghan hound,3fa966b7,3f9d71cf,3f9d71cf,3f9d71cf
+161,basset,40746e59,407a09e9,407a09e9,407a09e9
+162,beagle,3f5f8160,3f5196a1,3f5196a1,3f5196a1
+163,bloodhound,40428333,4037a13d,4037a13d,4037a13d
+164,bluetick,40d86645,40dcbb99,40dcbb99,40dcbb99
+165,black-and-tan coonhound,3fddfd28,3fcbe852,3fcbe852,3fcbe852
+166,Walker hound,bfa1ec29,bfaf0b45,bfaf0b45,bfaf0b45
+167,English foxhound,bf85e8f2,bf9cd165,bf9cd165,bf9cd165
+168,redbone,4052d665,404e9b77,404e9b77,404e9b77
+169,borzoi,3fe2c61a,3fd79908,3fd79908,3fd79908
+170,Irish wolfhound,40c6c714,40cd4f80,40cd4f80,40cd4f80
+171,Italian greyhound,3fb3e6f1,3fbe6902,3fbe6902,3fbe6902
+172,whippet,40a6b139,40aca4ad,40aca4ad,40aca4ad
+173,Ibizan hound,bf355f4b,bf5ebb70,bf5ebb70,bf5ebb70
+174,Norwegian elkhound,40bdfcd8,40c4232f,40c4232f,40c4232f
+175,otterhound,408e9f6b,4089f358,4089f358,4089f358
+176,Saluki,bc79c494,bda9d4f6,bda9d4f6,bda9d4f6
+177,Scottish deerhound,406af6a0,4067f92b,4067f92b,4067f92b
+178,Weimaraner,3fcc912d,3fbbe8f5,3fbbe8f5,3fbbe8f5
+179,Staffordshire bullterrier,401f25f5,4020220c,4020220c,4020220c
+180,American Staffordshire terrier,40146766,40123551,40123551,40123551
+181,Bedlington terrier,3f936168,3f88b97b,3f88b97b,3f88b97b
+182,Border terrier,40a45e44,40a93da5,40a93da5,40a93da5
+183,Kerry blue terrier,400793f8,40049420,40049420,40049420
+184,Irish terrier,40432248,40421b87,40421b87,40421b87
+185,Norfolk terrier,40a1e4d1,40a5cd8b,40a5cd8b,40a5cd8b
+186,Norwich terrier,40ce11aa,40d39641,40d39641,40d39641
+187,Yorkshire terrier,40e78798,40e75ff9,40e75ff9,40e75ff9
+188,wire-haired fox terrier,403f2d71,403e0844,403e0844,403e0844
+189,Lakeland terrier,4087ab4c,4086d178,4086d178,4086d178
+190,Sealyham terrier,bfb858c0,bfc80081,bfc80081,bfc80081
+191,Airedale,40819e8f,408043e0,408043e0,408043e0
+192,cairn,407d22cf,408666eb,408666eb,408666eb
+193,Australian terrier,4089290f,408b2fe1,408b2fe1,408b2fe1
+194,Dandie Dinmont,401bd241,40195435,40195435,40195435
+195,Boston bull,409efabc,40a62536,40a62536,40a62536
+196,miniature schnauzer,40a63c03,40a9d41f,40a9d41f,40a9d41f
+197,giant schnauzer,405f6ff8,4066860f,4066860f,4066860f
+198,standard schnauzer,40aae231,40b0ee3f,40b0ee3f,40b0ee3f
+199,Scotch terrier,3f9d7a94,3f9511bf,3f9511bf,3f9511bf
+200,Tibetan terrier,3fb89598,3fb9e116,3fb9e116,3fb9e116
+201,silky terrier,40c7de6e,40c8d0c8,40c8d0c8,40c8d0c8
+202,soft-coated wheaten terrier,4087baaa,408ad127,408ad127,408ad127
+203,West Highland white terrier,40071b40,400d9c07,400d9c07,400d9c07
+204,Lhasa,40999b84,409cd430,409cd430,409cd430
+205,flat-coated retriever,bec52128,bed0ce9b,bed0ce9b,bed0ce9b
+206,curly-coated retriever,3fdade5b,3fd95959,3fd95959,3fd95959
+207,golden retriever,bf839b94,bf8b0254,bf8b0254,bf8b0254
+208,Labrador retriever,bc54f9e0,bd761954,bd761954,bd761954
+209,Chesapeake Bay retriever,400332b9,3ff72d3d,3ff72d3d,3ff72d3d
+210,German short-haired pointer,40a9fe98,40aac7f0,40aac7f0,40aac7f0
+211,vizsla,40187852,400f5d7a,400f5d7a,400f5d7a
+212,English setter,4094fdee,40975ae3,40975ae3,40975ae3
+213,Irish setter,bf1f8c73,bf3e317e,bf3e317e,bf3e317e
+214,Gordon setter,3fa3626f,3f8ee7cf,3f8ee7cf,3f8ee7cf
+215,Brittany spaniel,3f793f34,3f726257,3f726257,3f726257
+216,clumber,3ffb8827,3fec952c,3fec952c,3fec952c
+217,English springer,3f7238cf,3f9993b3,3f9993b3,3f9993b3
+218,Welsh springer spaniel,3ebc2326,3eeed6fe,3eeed6fe,3eeed6fe
+219,cocker spaniel,404c6bb2,4052eb55,4052eb55,4052eb55
+220,Sussex spaniel,401b1291,40103078,40103078,40103078
+221,Irish water spaniel,3fbf52c0,3fabb6ac,3fabb6ac,3fabb6ac
+222,kuvasz,bf1c6e62,bf2ae0d0,bf2ae0d0,bf2ae0d0
+223,schipperke,3e393b2f,3e4888ba,3e4888ba,3e4888ba
+224,groenendael,bf6f64a4,bf7a7fa9,bf7a7fa9,bf7a7fa9
+225,malinois,3f200214,3f1de161,3f1de161,3f1de161
+226,briard,4073b993,407467f9,407467f9,407467f9
+227,kelpie,402caaf5,402dc67b,402dc67b,402dc67b
+228,komondor,3fbb2bbd,3fb6749c,3fb6749c,3fb6749c
+229,Old English sheepdog,3f5b5901,3f5077db,3f5077db,3f5077db
+230,Shetland sheepdog,3be05238,3d42a72e,3d42a72e,3d42a72e
+231,collie,bf86986a,bf80d946,bf80d946,bf80d946
+232,Border collie,beae407b,be812420,be812420,be812420
+233,Bouvier des Flandres,40725122,407278fb,407278fb,407278fb
+234,Rottweiler,4004d367,400363a6,400363a6,400363a6
+235,German shepherd,40954278,4096c469,4096c469,4096c469
+236,Doberman,3f5d172b,3f31aca8,3f31aca8,3f31aca8
+237,miniature pinscher,40206ba0,401a2faa,401a2faa,401a2faa
+238,Greater Swiss Mountain dog,bf85db96,bf867871,bf867871,bf867871
+239,Bernese mountain dog,bdf98e5f,bdd12cd1,bdd12cd1,bdd12cd1
+240,Appenzeller,bf6b0415,bf60fcb0,bf60fcb0,bf60fcb0
+241,EntleBucher,bff5bf84,bff75fc5,bff75fc5,bff75fc5
+242,boxer,409438c7,40968fc1,40968fc1,40968fc1
+243,bull mastiff,40c88706,40c8cf4f,40c8cf4f,40c8cf4f
+244,Tibetan mastiff,3fd13e34,3fcfad08,3fcfad08,3fcfad08
+245,French bulldog,40d0457a,40d507df,40d507df,40d507df
+246,Great Dane,40b0ea90,40b6feef,40b6feef,40b6feef
+247,Saint Bernard,3f3b9c3f,3f355e4f,3f355e4f,3f355e4f
+248,Eskimo dog,3f9686ea,3fa6a6d6,3fa6a6d6,3fa6a6d6
+249,malamute,3feff7e9,400116a7,400116a7,400116a7
+250,Siberian husky,3f6546bd,3f5cc0de,3f5cc0de,3f5cc0de
+251,dalmatian,40624553,406d1529,406d1529,406d1529
+252,affenpinscher,4054d3e5,405043cc,405043cc,405043cc
+253,basenji,406c09db,4072592b,4072592b,4072592b
+254,pug,40d4c97b,40dcda43,40dcda43,40dcda43
+255,Leonberg,4007cd96,4006a670,4006a670,4006a670
+256,Newfoundland,3ebff697,3ed52154,3ed52154,3ed52154
+257,Great Pyrenees,bf9b7e0d,bf99bc90,bf99bc90,bf99bc90
+258,Samoyed,c035548e,c036f936,c036f936,c036f936
+259,Pomeranian,3f81bb68,3f82ea7c,3f82ea7c,3f82ea7c
+260,chow,be4a8bde,be92895c,be92895c,be92895c
+261,keeshond,4027b958,402cd7a9,402cd7a9,402cd7a9
+262,Brabancon griffon,4086fec4,40834e98,40834e98,40834e98
+263,Pembroke,3fb64f42,3fc55275,3fc55275,3fc55275
+264,Cardigan,40a8b0db,40b19a1b,40b19a1b,40b19a1b
+265,toy poodle,40850759,40849aae,40849aae,40849aae
+266,miniature poodle,402bff62,402a55ed,402a55ed,402a55ed
+267,standard poodle,3f6333c5,3f5f7c37,3f5f7c37,3f5f7c37
+268,Mexican hairless,4082630b,4084f2dc,4084f2dc,4084f2dc
+269,timber wolf,400c7b67,4013d9ef,4013d9ef,4013d9ef
+270,white wolf,c026cd52,c023eebd,c023eebd,c023eebd
+271,red wolf,3f441e30,3f4dd503,3f4dd503,3f4dd503
+272,coyote,404af6b0,404fc481,404fc481,404fc481
+273,dingo,bf8fddf8,bf8ee8f2,bf8ee8f2,bf8ee8f2
+274,dhole,bfdbb06a,bfd768c5,bfd768c5,bfd768c5
+275,African hunting dog,409d97c2,40aa45ed,40aa45ed,40aa45ed
+276,hyena,40d3aa3f,40decf1c,40decf1c,40decf1c
+277,red fox,bf28080e,bf2037b1,bf2037b1,bf2037b1
+278,kit fox,3ebf9bed,3f16da12,3f16da12,3f16da12
+279,Arctic fox,c030c47e,c02e153a,c02e153a,c02e153a
+280,grey fox,3ffeff6f,400268e6,400268e6,400268e6
+281,tabby,4171275b,417554af,417554af,417554af
+282,tiger cat,415272af,4154f1a4,4154f1a4,4154f1a4
+283,Persian cat,40e30f68,40e6adf3,40e6adf3,40e6adf3
+284,Siamese cat,40318a6b,40415a62,40415a62,40415a62
+285,Egyptian cat,416a5090,416f4ffa,416f4ffa,416f4ffa
+286,cougar,404f77ab,4056f8da,4056f8da,4056f8da
+287,lynx,41149991,41153608,41153608,41153608
+288,leopard,40c76930,40d2386e,40d2386e,40d2386e
+289,snow leopard,4103cb8d,4109a4fd,4109a4fd,4109a4fd
+290,jaguar,4084d66b,408f498a,408f498a,408f498a
+291,lion,40207adf,4026cbb6,4026cbb6,4026cbb6
+292,tiger,410370b7,41065360,41065360,41065360
+293,cheetah,40be9795,40cb5c9d,40cb5c9d,40cb5c9d
+294,brown bear,c015d2c0,c01033fd,c01033fd,c01033fd
+295,American black bear,c00e884f,c010f7e3,c010f7e3,c010f7e3
+296,ice bear,c01565bf,c0115b82,c0115b82,c0115b82
+297,sloth bear,c09f438a,c0a27aa0,c0a27aa0,c0a27aa0
+298,mongoose,bea7dbd4,be5341e6,be5341e6,be5341e6
+299,meerkat,3fc6e436,3fe4c140,3fe4c140,3fe4c140
+300,tiger beetle,bfd49b86,bfdebc1d,bfdebc1d,bfdebc1d
+301,ladybug,c009190c,c010c392,c010c392,c010c392
+302,ground beetle,bf5918fc,bf6860d8,bf6860d8,bf6860d8
+303,long-horned beetle,40670d4a,406926e5,406926e5,406926e5
+304,leaf beetle,bf3304dc,bf34d6db,bf34d6db,bf34d6db
+305,dung beetle,bde97dfb,bdbc06a7,bdbc06a7,bdbc06a7
+306,rhinoceros beetle,40380dc9,403c8780,403c8780,403c8780
+307,weevil,4033262a,40379897,40379897,40379897
+308,fly,3fc3a3cd,3fba5b1f,3fba5b1f,3fba5b1f
+309,bee,4031fd82,40387aac,40387aac,40387aac
+310,ant,c00bdbed,c00b9c8d,c00b9c8d,c00b9c8d
+311,grasshopper,3f6f09cb,3f67acb1,3f67acb1,3f67acb1
+312,cricket,3e1f86f8,3e2534a7,3e2534a7,3e2534a7
+313,walking stick,bfc80c14,bfbfc603,bfbfc603,bfbfc603
+314,cockroach,bff91cf8,bffb378f,bffb378f,bffb378f
+315,mantis,c0205e86,c022dd53,c022dd53,c022dd53
+316,cicada,3e9d1719,3e15626b,3e15626b,3e15626b
+317,leafhopper,bfbb6eb0,bfc94f62,bfc94f62,bfc94f62
+318,lacewing,bfd8a747,bfe56325,bfe56325,bfe56325
+319,dragonfly,c0150dc3,c012c6ea,c012c6ea,c012c6ea
+320,damselfly,c0817d29,c083f494,c083f494,c083f494
+321,admiral,c0444023,c04b44b1,c04b44b1,c04b44b1
+322,ringlet,bfbab850,bfc8a47c,bfc8a47c,bfc8a47c
+323,monarch,c034ad32,c03bb1bb,c03bb1bb,c03bb1bb
+324,cabbage butterfly,c0016020,bffd7246,bffd7246,bffd7246
+325,sulphur butterfly,c05c30f4,c05db20a,c05db20a,c05db20a
+326,lycaenid,bc9ce880,3c981858,3c981858,3c981858
+327,starfish,3d4fa696,3ad80a98,3ad80a98,3ad80a98
+328,sea urchin,c01e1fa5,c01d8022,c01d8022,c01d8022
+329,sea cucumber,bf86e2d9,bf908ca5,bf908ca5,bf908ca5
+330,wood rabbit,408f701f,40906780,40906780,40906780
+331,hare,4046b90a,4048aef3,4048aef3,4048aef3
+332,Angora,3e137d1c,3db0b959,3db0b959,3db0b959
+333,hamster,4081d4c8,40868336,40868336,40868336
+334,porcupine,c0267bae,c0236527,c0236527,c0236527
+335,fox squirrel,402ec84a,4035b40c,4035b40c,4035b40c
+336,marmot,c0347b64,c0240ab4,c0240ab4,c0240ab4
+337,beaver,bda676d7,bc4160fa,bc4160fa,bc4160fa
+338,guinea pig,4017319a,402000d3,402000d3,402000d3
+339,sorrel,c0aa1edd,c0ae70e4,c0ae70e4,c0ae70e4
+340,zebra,3fd9e916,3fd54f0c,3fd54f0c,3fd54f0c
+341,hog,3fb8d32d,3faba32c,3faba32c,3faba32c
+342,wild boar,3f41e5b2,3f335493,3f335493,3f335493
+343,warthog,bfcbe134,bfcc386b,bfcc386b,bfcc386b
+344,hippopotamus,bfaceec4,bfc4fa77,bfc4fa77,bfc4fa77
+345,ox,bf7185ce,bf821272,bf821272,bf821272
+346,water buffalo,bfcc0216,bfd0fe5b,bfd0fe5b,bfd0fe5b
+347,bison,c07a07ea,c07f4c0a,c07f4c0a,c07f4c0a
+348,ram,bfa169e3,bf901510,bf901510,bf901510
+349,bighorn,c0212956,c01fd7ff,c01fd7ff,c01fd7ff
+350,ibex,bfa5011e,bfab1fcd,bfab1fcd,bfab1fcd
+351,hartebeest,c0bc237b,c0c2330f,c0c2330f,c0c2330f
+352,impala,c080dfe9,c0835a52,c0835a52,c0835a52
+353,gazelle,c09992fd,c09be15b,c09be15b,c09be15b
+354,Arabian camel,c041e4fc,c0416da1,c0416da1,c0416da1
+355,llama,bfaa1205,bfa13a7c,bfa13a7c,bfa13a7c
+356,weasel,3f9cd32c,3fa2f1cd,3fa2f1cd,3fa2f1cd
+357,mink,bf1bb946,bf301070,bf301070,bf301070
+358,polecat,bf29d171,bf20815b,bf20815b,bf20815b
+359,black-footed ferret,3f40ec56,3f454de3,3f454de3,3f454de3
+360,otter,3fb06305,3fcaf664,3fcaf664,3fcaf664
+361,skunk,bf3e9ece,bf3963fc,bf3963fc,bf3963fc
+362,badger,3ece1359,3efc5d63,3efc5d63,3efc5d63
+363,armadillo,3f83baf7,3f4dd891,3f4dd891,3f4dd891
+364,three-toed sloth,401536fc,401a2d12,401a2d12,401a2d12
+365,orangutan,c08282b1,c085414c,c085414c,c085414c
+366,gorilla,c03fb7ae,c03bc1a0,c03bc1a0,c03bc1a0
+367,chimpanzee,bfb58057,bfb674e1,bfb674e1,bfb674e1
+368,gibbon,c03b9ac9,c033b96c,c033b96c,c033b96c
+369,siamang,c015a70a,c0142374,c0142374,c0142374
+370,guenon,c00d9468,c0086d11,c0086d11,c0086d11
+371,patas,c0264762,c0290097,c0290097,c0290097
+372,baboon,bf48a122,bf5c3ea5,bf5c3ea5,bf5c3ea5
+373,macaque,3f9efabb,3fa29c9b,3fa29c9b,3fa29c9b
+374,langur,c07e4e8e,c076731b,c076731b,c076731b
+375,colobus,c0b48fdd,c0b172ba,c0b172ba,c0b172ba
+376,proboscis monkey,c028206f,c0293592,c0293592,c0293592
+377,marmoset,40c8fec5,40ccd7ba,40ccd7ba,40ccd7ba
+378,capuchin,bfb1e8ff,bfa5f846,bfa5f846,bfa5f846
+379,howler monkey,bf27f8ae,bef1f264,bef1f264,bef1f264
+380,titi,40454e05,404a7ef8,404a7ef8,404a7ef8
+381,spider monkey,c086510c,c082c4c5,c082c4c5,c082c4c5
+382,squirrel monkey,bfa9f5c3,bfb537e5,bfb537e5,bfb537e5
+383,Madagascar cat,3f8df3cc,3fa65942,3fa65942,3fa65942
+384,indri,bdb82c6c,bd4910b7,bd4910b7,bd4910b7
+385,Indian elephant,c061e0f5,c065de2a,c065de2a,c065de2a
+386,African elephant,c06ea820,c0748dd4,c0748dd4,c0748dd4
+387,lesser panda,c0565d1c,c0579c3f,c0579c3f,c0579c3f
+388,giant panda,c0c6cd5a,c0c5aa0e,c0c5aa0e,c0c5aa0e
+389,barracouta,c060db59,c06d32c5,c06d32c5,c06d32c5
+390,eel,c00a028d,c001aea6,c001aea6,c001aea6
+391,coho,bfc8dd85,bfd0112e,bfd0112e,bfd0112e
+392,rock beauty,c04ea59f,c05d4336,c05d4336,c05d4336
+393,anemone fish,c0422bcb,c041ff1a,c041ff1a,c041ff1a
+394,sturgeon,c01a8576,c02a555a,c02a555a,c02a555a
+395,gar,bfd17bb9,bfd50ad2,bfd50ad2,bfd50ad2
+396,lionfish,c0228ebf,c0221fe5,c0221fe5,c0221fe5
+397,puffer,c0676bad,c068ce7e,c068ce7e,c068ce7e
+398,abacus,3eadfc86,3f107fd0,3f107fd0,3f107fd0
+399,abaya,bff7d3fd,bfff0f30,bfff0f30,bfff0f30
+400,academic gown,c0191361,c02a45eb,c02a45eb,c02a45eb
+401,accordion,bfc1a137,bfcbb750,bfcbb750,bfcbb750
+402,acoustic guitar,3f89ac62,3f8bdcbc,3f8bdcbc,3f8bdcbc
+403,aircraft carrier,c05ef204,c066cd06,c066cd06,c066cd06
+404,airliner,c09b20d3,c09df6df,c09df6df,c09df6df
+405,airship,bfcca954,bfe934dc,bfe934dc,bfe934dc
+406,altar,bf44ffe9,bf3d0b84,bf3d0b84,bf3d0b84
+407,ambulance,bf8a4fc7,bfa2db92,bfa2db92,bfa2db92
+408,amphibian,c064b194,c0745fbd,c0745fbd,c0745fbd
+409,analog clock,3ea2ff50,3e935fc0,3e935fc0,3e935fc0
+410,apiary,3ecbbb0a,3f0e6c8e,3f0e6c8e,3f0e6c8e
+411,apron,3e4d9f32,3e2cf879,3e2cf879,3e2cf879
+412,ashcan,3f683735,3f6ddb8e,3f6ddb8e,3f6ddb8e
+413,assault rifle,3f4b827e,3f35cdbd,3f35cdbd,3f35cdbd
+414,backpack,3f513d7c,3f4707b4,3f4707b4,3f4707b4
+415,bakery,3e9d82ee,3e7cab12,3e7cab12,3e7cab12
+416,balance beam,3fa9e493,3fbe1084,3fbe1084,3fbe1084
+417,balloon,bebfcf14,bed1829a,bed1829a,bed1829a
+418,ballpoint,3f056114,3ee737db,3ee737db,3ee737db
+419,Band Aid,400f2e71,400bd352,400bd352,400bd352
+420,banjo,3f3ed96a,3f33f4a8,3f33f4a8,3f33f4a8
+421,bannister,c040b3bd,c0409149,c0409149,c0409149
+422,barbell,3fd82170,3ff080f6,3ff080f6,3ff080f6
+423,barber chair,3edbbfbe,3e897e6d,3e897e6d,3e897e6d
+424,barbershop,be89c432,bec22eb8,bec22eb8,bec22eb8
+425,barn,c07c0bf1,c07e4a38,c07e4a38,c07e4a38
+426,barometer,bf88466a,bf71ca26,bf71ca26,bf71ca26
+427,barrel,3fb39d05,3fc4c565,3fc4c565,3fc4c565
+428,barrow,3fa3e6d3,3faf62fb,3faf62fb,3faf62fb
+429,baseball,3fe32535,3fee95de,3fee95de,3fee95de
+430,basketball,3f779382,3f7d2ef3,3f7d2ef3,3f7d2ef3
+431,bassinet,4094c64e,4099485c,4099485c,4099485c
+432,bassoon,bfbf8f7a,bfc5af9b,bfc5af9b,bfc5af9b
+433,bathing cap,bef64746,bf318d66,bf318d66,bf318d66
+434,bath towel,4011d419,401f4b07,401f4b07,401f4b07
+435,bathtub,3ff4abbd,4000cac8,4000cac8,4000cac8
+436,beach wagon,bf260c5f,bf38a580,bf38a580,bf38a580
+437,beacon,c024f02c,c028c9c9,c028c9c9,c028c9c9
+438,beaker,bfbc5d33,bfd089d2,bfd089d2,bfd089d2
+439,bearskin,3f000d1a,3e947f93,3e947f93,3e947f93
+440,beer bottle,bfda8dbb,bfcc0f92,bfcc0f92,bfcc0f92
+441,beer glass,bec2f789,be988d06,be988d06,be988d06
+442,bell cote,c07eeeed,c0850384,c0850384,c0850384
+443,bib,3f8704da,3f8234ab,3f8234ab,3f8234ab
+444,bicycle-built-for-two,bf99a851,bf946e3c,bf946e3c,bf946e3c
+445,bikini,bfaa56fe,bfadb85c,bfadb85c,bfadb85c
+446,binder,3fbfe068,3fd5536a,3fd5536a,3fd5536a
+447,binoculars,3ffc0ec3,4003f0ec,4003f0ec,4003f0ec
+448,birdhouse,c0019e33,c0016cb2,c0016cb2,c0016cb2
+449,boathouse,c0a0177a,c0a5bdef,c0a5bdef,c0a5bdef
+450,bobsled,bfa8cd96,bfb30a1a,bfb30a1a,bfb30a1a
+451,bolo tie,bf315517,bf610b69,bf610b69,bf610b69
+452,bonnet,3fa52dde,3f9a06db,3f9a06db,3f9a06db
+453,bookcase,40945495,4096ddae,4096ddae,4096ddae
+454,bookshop,4019cdcf,402083e3,402083e3,402083e3
+455,bottlecap,beb6ad00,be926dea,be926dea,be926dea
+456,bow,3fd11a73,3fd5e187,3fd5e187,3fd5e187
+457,bow tie,404c3a4a,405111eb,405111eb,405111eb
+458,brass,bfed1373,bfd1a021,bfd1a021,bfd1a021
+459,brassiere,4033adc5,402f30aa,402f30aa,402f30aa
+460,breakwater,c08d475b,c08ed399,c08ed399,c08ed399
+461,breastplate,3d09f06d,bcee21f2,bcee21f2,bcee21f2
+462,broom,bdd031c1,3ce44c18,3ce44c18,3ce44c18
+463,bucket,405076e4,40583ba7,40583ba7,40583ba7
+464,buckle,4052aca0,405476cf,405476cf,405476cf
+465,bulletproof vest,be71b96e,beebf253,beebf253,beebf253
+466,bullet train,c0145789,c02397f7,c02397f7,c02397f7
+467,butcher shop,3e744f5b,3ea1ee6f,3ea1ee6f,3ea1ee6f
+468,cab,3f5f350d,3f5188f4,3f5188f4,3f5188f4
+469,caldron,3fdba656,3fc53791,3fc53791,3fc53791
+470,candle,3fe42d94,3ff7e0ab,3ff7e0ab,3ff7e0ab
+471,cannon,3e5ac271,3e9c8351,3e9c8351,3e9c8351
+472,canoe,c00d28db,c009bf24,c009bf24,c009bf24
+473,can opener,3fe8b487,3fda1158,3fda1158,3fda1158
+474,cardigan,bc57f976,be00de30,be00de30,be00de30
+475,car mirror,3f821a79,3f6ae940,3f6ae940,3f6ae940
+476,carousel,3f3689aa,3f20b9e3,3f20b9e3,3f20b9e3
+477,carpenter's kit,3f8f22bf,3f9d3487,3f9d3487,3f9d3487
+478,carton,4064e52a,406d3fa6,406d3fa6,406d3fa6
+479,car wheel,bf68226b,bf85e1fb,bf85e1fb,bf85e1fb
+480,cash machine,bf8cc810,bfa63a6a,bfa63a6a,bfa63a6a
+481,cassette,3eb2d6f9,3e9cca90,3e9cca90,3e9cca90
+482,cassette player,bf4ece3f,bf4f836d,bf4f836d,bf4f836d
+483,castle,bf9d437c,bf8dbe12,bf8dbe12,bf8dbe12
+484,catamaran,c008ff71,c00a1d5f,c00a1d5f,c00a1d5f
+485,CD player,3f9bc46d,3f9f799b,3f9f799b,3f9f799b
+486,cello,bf80f120,bf8ece76,bf8ece76,bf8ece76
+487,cellular telephone,3fc57375,3fbd497e,3fbd497e,3fbd497e
+488,chain,be40eb5b,3c374a62,3c374a62,3c374a62
+489,chainlink fence,c01df246,c01b9b85,c01b9b85,c01b9b85
+490,chain mail,c01920f4,c017f0da,c017f0da,c017f0da
+491,chain saw,c01568de,c01bcfd7,c01bcfd7,c01bcfd7
+492,chest,404d2433,40565710,40565710,40565710
+493,chiffonier,be1cf5f5,be566d6e,be566d6e,be566d6e
+494,chime,bfa301f9,bf9666c3,bf9666c3,bf9666c3
+495,china cabinet,bb417bb1,3d253ac7,3d253ac7,3d253ac7
+496,Christmas stocking,4037b9b4,40352512,40352512,40352512
+497,church,c03583cb,c03833ee,c03833ee,c03833ee
+498,cinema,3f2bb548,3f310a2e,3f310a2e,3f310a2e
+499,cleaver,3ef2fb6b,3f1bbfd5,3f1bbfd5,3f1bbfd5
+500,cliff dwelling,c096c716,c097ce23,c097ce23,c097ce23
+501,cloak,be40f5aa,be64e949,be64e949,be64e949
+502,clog,3fbf39f9,3fbe5b73,3fbe5b73,3fbe5b73
+503,cocktail shaker,bfc1ddd9,bfbe5b97,bfbe5b97,bfbe5b97
+504,coffee mug,3f3f7e3a,3f31a888,3f31a888,3f31a888
+505,coffeepot,bfe61134,bfe412ee,bfe412ee,bfe412ee
+506,coil,c025586f,c0208750,c0208750,c0208750
+507,combination lock,c01fa36a,c01bf19e,c01bf19e,c01bf19e
+508,computer keyboard,40866b40,4086c2ee,4086c2ee,4086c2ee
+509,confectionery,bfde934a,bfe9f785,bfe9f785,bfe9f785
+510,container ship,c0623af8,c05fffb6,c05fffb6,c05fffb6
+511,convertible,bf897ae3,bf99a773,bf99a773,bf99a773
+512,corkscrew,40294916,402d3974,402d3974,402d3974
+513,cornet,bf6c8672,bf783160,bf783160,bf783160
+514,cowboy boot,3f063c5f,3eedce18,3eedce18,3eedce18
+515,cowboy hat,3fba8538,3fb1c4a2,3fb1c4a2,3fb1c4a2
+516,cradle,40169206,401c8c4d,401c8c4d,401c8c4d
+517,crane,c0373644,c038900b,c038900b,c038900b
+518,crash helmet,3f74b0c2,3f4a0e7f,3f4a0e7f,3f4a0e7f
+519,crate,bf831552,bf4d54c2,bf4d54c2,bf4d54c2
+520,crib,400eb3bd,4013700a,4013700a,4013700a
+521,Crock Pot,3f426f89,3f16c6a0,3f16c6a0,3f16c6a0
+522,croquet ball,bfaa9459,bf9e9f07,bf9e9f07,bf9e9f07
+523,crutch,400d7077,401124df,401124df,401124df
+524,cuirass,bfefd2ed,c00191c6,c00191c6,c00191c6
+525,dam,c057748d,c0572102,c0572102,c0572102
+526,desk,407007dc,406fe3d1,406fe3d1,406fe3d1
+527,desktop computer,3fb02a9e,3f9f2886,3f9f2886,3f9f2886
+528,dial telephone,be5611d5,bbec1ce8,bbec1ce8,bbec1ce8
+529,diaper,4045e17a,4043cc47,4043cc47,4043cc47
+530,digital clock,4042e3bb,40457328,40457328,40457328
+531,digital watch,3f453415,3f30d9a5,3f30d9a5,3f30d9a5
+532,dining table,3ffcd162,3feec2b0,3feec2b0,3feec2b0
+533,dishrag,bf55d7e0,bf5b8a70,bf5b8a70,bf5b8a70
+534,dishwasher,3ff658a5,4003bd08,4003bd08,4003bd08
+535,disk brake,be214523,bdc2c1ad,bdc2c1ad,bdc2c1ad
+536,dock,c0903c86,c08f7a77,c08f7a77,c08f7a77
+537,dogsled,bfae5e7d,bfa9e59d,bfa9e59d,bfa9e59d
+538,dome,c08c1dbe,c08d41e1,c08d41e1,c08d41e1
+539,doormat,408fab51,4095465e,4095465e,4095465e
+540,drilling platform,c06a34fa,c074295a,c074295a,c074295a
+541,drum,3fdb1bb1,3fd3a3e4,3fd3a3e4,3fd3a3e4
+542,drumstick,be3f0ce1,be3ff5d1,be3ff5d1,be3ff5d1
+543,dumbbell,4087f1b7,408b4a2d,408b4a2d,408b4a2d
+544,Dutch oven,bfe4000c,bff3031f,bff3031f,bff3031f
+545,electric fan,bf4ac521,bf58cf14,bf58cf14,bf58cf14
+546,electric guitar,bc4745c3,bd695ef8,bd695ef8,bd695ef8
+547,electric locomotive,c0551334,c0604755,c0604755,c0604755
+548,entertainment center,3fb566b1,3fad4674,3fad4674,3fad4674
+549,envelope,3f95fe1e,3fa4bbe9,3fa4bbe9,3fa4bbe9
+550,espresso maker,bfe4d1ad,bfef7ab4,bfef7ab4,bfef7ab4
+551,face powder,bf3a55dd,bf4baaa5,bf4baaa5,bf4baaa5
+552,feather boa,3fb23b0f,3fb8424c,3fb8424c,3fb8424c
+553,file,401eaf82,4024bb92,4024bb92,4024bb92
+554,fireboat,c0c77716,c0cb6002,c0cb6002,c0cb6002
+555,fire engine,3d27c5b0,bca94545,bca94545,bca94545
+556,fire screen,bece4abf,bee385f6,bee385f6,bee385f6
+557,flagpole,bfaae3bb,bfa6221f,bfa6221f,bfa6221f
+558,flute,bf1b7744,bf0a55b0,bf0a55b0,bf0a55b0
+559,folding chair,402b96d2,402e0fd8,402e0fd8,402e0fd8
+560,football helmet,3fc239b0,3fa08850,3fa08850,3fa08850
+561,forklift,c05cbd92,c05f905f,c05f905f,c05f905f
+562,fountain,3f666163,3f70ef5c,3f70ef5c,3f70ef5c
+563,fountain pen,be8d0459,be6b3f18,be6b3f18,be6b3f18
+564,four-poster,3fe82901,3ff3c565,3ff3c565,3ff3c565
+565,freight car,c0646102,c06e150a,c06e150a,c06e150a
+566,French horn,be821548,bea18955,bea18955,bea18955
+567,frying pan,bf5b0cce,bf771059,bf771059,bf771059
+568,fur coat,408c8853,408e202c,408e202c,408e202c
+569,garbage truck,bfbb4b7d,bfca0f20,bfca0f20,bfca0f20
+570,gasmask,3e4c00fc,3d3dc32e,3d3dc32e,3d3dc32e
+571,gas pump,bfa887b4,bfbb6e11,bfbb6e11,bfbb6e11
+572,goblet,3ebecbf0,3f05d24c,3f05d24c,3f05d24c
+573,go-kart,c07be2e9,c0780ec4,c0780ec4,c0780ec4
+574,golf ball,bfda4708,bfe17539,bfe17539,bfe17539
+575,golfcart,c05c9a67,c06b4055,c06b4055,c06b4055
+576,gondola,c04d1f85,c051241b,c051241b,c051241b
+577,gong,bf16c17d,bf2e3301,bf2e3301,bf2e3301
+578,gown,bee07ed4,bf0c5543,bf0c5543,bf0c5543
+579,grand piano,3f27825a,3f22c285,3f22c285,3f22c285
+580,greenhouse,c090a2ef,c0889392,c0889392,c0889392
+581,grille,bf55635d,bf80359e,bf80359e,bf80359e
+582,grocery store,3fb4428a,3fabad0f,3fabad0f,3fabad0f
+583,guillotine,bf18840c,bf0b52ee,bf0b52ee,bf0b52ee
+584,hair slide,3fa33ab1,3f8dd790,3f8dd790,3f8dd790
+585,hair spray,3f5b01ea,3f40f9b9,3f40f9b9,3f40f9b9
+586,half track,3f346522,3f2cfed8,3f2cfed8,3f2cfed8
+587,hammer,3f5b8899,3f6a8d93,3f6a8d93,3f6a8d93
+588,hamper,403d60e1,403e9f10,403e9f10,403e9f10
+589,hand blower,4039a679,403a82dd,403a82dd,403a82dd
+590,hand-held computer,bfa7948a,bfb22af9,bfb22af9,bfb22af9
+591,handkerchief,3f9986e9,3fafbb11,3fafbb11,3fafbb11
+592,hard disc,bf1e9450,bef79935,bef79935,bef79935
+593,harmonica,3fb4af05,3fb5db3c,3fb5db3c,3fb5db3c
+594,harp,bf93c920,bf86f0c4,bf86f0c4,bf86f0c4
+595,harvester,c0921e68,c0950d64,c0950d64,c0950d64
+596,hatchet,beef4539,bf0a5b1a,bf0a5b1a,bf0a5b1a
+597,holster,3d2c7200,3b3db4a4,3b3db4a4,3b3db4a4
+598,home theater,3fb81b87,3fa2d9ef,3fa2d9ef,3fa2d9ef
+599,honeycomb,3f954b1f,3f950eca,3f950eca,3f950eca
+600,hook,3fab77ef,3faf450b,3faf450b,3faf450b
+601,hoopskirt,bfa90b57,bfb55da5,bfb55da5,bfb55da5
+602,horizontal bar,3e92b5d5,3ec73b18,3ec73b18,3ec73b18
+603,horse cart,bf8426de,bf7c4a3d,bf7c4a3d,bf7c4a3d
+604,hourglass,bf1820f4,bf1f5f04,bf1f5f04,bf1f5f04
+605,iPod,3fea942d,3fe734c5,3fe734c5,3fe734c5
+606,iron,4082851b,40831b75,40831b75,40831b75
+607,jack-o'-lantern,bf6da6d4,bf742612,bf742612,bf742612
+608,jean,be6bd9f7,be206778,be206778,be206778
+609,jeep,c0641c24,c075b26d,c075b26d,c075b26d
+610,jersey,3f8d83e6,3f7b2870,3f7b2870,3f7b2870
+611,jigsaw puzzle,406f98b0,40703ae8,40703ae8,40703ae8
+612,jinrikisha,3e6a3fd1,3e260ef8,3e260ef8,3e260ef8
+613,joystick,3e478275,3e76d96e,3e76d96e,3e76d96e
+614,kimono,bfa92a89,bfa758db,bfa758db,bfa758db
+615,knee pad,400d0b58,401027bc,401027bc,401027bc
+616,knot,4034a1fb,40460da0,40460da0,40460da0
+617,lab coat,bf286a75,bf48253f,bf48253f,bf48253f
+618,ladle,bee6dd10,bebd3f42,bebd3f42,bebd3f42
+619,lampshade,3f59066f,3f7408bc,3f7408bc,3f7408bc
+620,laptop,4091c170,4090fc27,4090fc27,4090fc27
+621,lawn mower,bfd99279,bfce3551,bfce3551,bfce3551
+622,lens cap,4041efbc,404b6d11,404b6d11,404b6d11
+623,letter opener,3fc05d19,3fc60fdd,3fc60fdd,3fc60fdd
+624,library,40a26daf,40a57f23,40a57f23,40a57f23
+625,lifeboat,c053b131,c05f9f3f,c05f9f3f,c05f9f3f
+626,lighter,3fa74d91,3fb56c06,3fb56c06,3fb56c06
+627,limousine,3e78bc26,bd1aea6c,bd1aea6c,bd1aea6c
+628,liner,c098f3ef,c097928a,c097928a,c097928a
+629,lipstick,3f7467a4,3f801e14,3f801e14,3f801e14
+630,Loafer,bfadc693,bfb04db2,bfb04db2,bfb04db2
+631,lotion,3fb12951,3faec7ba,3faec7ba,3faec7ba
+632,loudspeaker,3eb9e4d3,3ecd7b54,3ecd7b54,3ecd7b54
+633,loupe,40215d43,4029ca25,4029ca25,4029ca25
+634,lumbermill,c09e968c,c0a0d13d,c0a0d13d,c0a0d13d
+635,magnetic compass,be62a332,bdddcd60,bdddcd60,bdddcd60
+636,mailbag,3fdffb14,3fd35451,3fd35451,3fd35451
+637,mailbox,3f7dd423,3f7d58ec,3f7d58ec,3f7d58ec
+638,maillot,3f991d64,3f868954,3f868954,3f868954
+639,maillot tank suit,3d2f791a,bdb51181,bdb51181,bdb51181
+640,manhole cover,c0a0201e,c098f441,c098f441,c098f441
+641,maraca,3fb4b6d2,3fa9d8ca,3fa9d8ca,3fa9d8ca
+642,marimba,c0015b13,c00123d3,c00123d3,c00123d3
+643,mask,3f6bd2ec,3f496a23,3f496a23,3f496a23
+644,matchstick,c05c2467,c05d7c32,c05d7c32,c05d7c32
+645,maypole,bf8ffd47,bf868304,bf868304,bf868304
+646,maze,bfc026ab,bfba5e33,bfba5e33,bfba5e33
+647,measuring cup,becf5243,bea45728,bea45728,bea45728
+648,medicine chest,bfaed02e,bfa68144,bfa68144,bfa68144
+649,megalith,c03c2c6a,c044ea8b,c044ea8b,c044ea8b
+650,microphone,3f8375c6,3f8a7914,3f8a7914,3f8a7914
+651,microwave,bf9bed18,bfa18e0d,bfa18e0d,bfa18e0d
+652,military uniform,3fcda245,3fbf37f0,3fbf37f0,3fbf37f0
+653,milk can,beb5d6e4,becf120d,becf120d,becf120d
+654,minibus,bf4633a7,bf76f753,bf76f753,bf76f753
+655,miniskirt,3eeb2078,3ee8a0ca,3ee8a0ca,3ee8a0ca
+656,minivan,bf958999,bfab456d,bfab456d,bfab456d
+657,missile,bfd29ca6,bfcef833,bfcef833,bfcef833
+658,mitten,406e64ea,406c8a7e,406c8a7e,406c8a7e
+659,mixing bowl,3e39c778,3e751b2c,3e751b2c,3e751b2c
+660,mobile home,c0614bab,c06a06c1,c06a06c1,c06a06c1
+661,Model T,c01cdd81,c022f265,c022f265,c022f265
+662,modem,3f45582c,3f499a26,3f499a26,3f499a26
+663,monastery,c08966d5,c0882960,c0882960,c0882960
+664,monitor,40735b8d,406de08d,406de08d,406de08d
+665,moped,bf05dc46,bf2be938,bf2be938,bf2be938
+666,mortar,be455a69,be9b271a,be9b271a,be9b271a
+667,mortarboard,bfeb362f,c006a8a2,c006a8a2,c006a8a2
+668,mosque,c05a1ec4,c0594acd,c0594acd,c0594acd
+669,mosquito net,bf5736f3,bf383c1d,bf383c1d,bf383c1d
+670,motor scooter,3dde2417,bd284e1d,bd284e1d,bd284e1d
+671,mountain bike,bfd3e3d6,bfd6b1db,bfd6b1db,bfd6b1db
+672,mountain tent,bfc0d47e,bfb35cdb,bfb35cdb,bfb35cdb
+673,mouse,40c65c01,40c5e2f1,40c5e2f1,40c5e2f1
+674,mousetrap,405b2245,4065e645,4065e645,4065e645
+675,moving van,c01b75fc,c0209a8d,c0209a8d,c0209a8d
+676,muzzle,40ac0fda,40a88c25,40a88c25,40a88c25
+677,nail,bf4a84a4,bf4020c5,bf4020c5,bf4020c5
+678,neck brace,3fd28a64,3fb80c4c,3fb80c4c,3fb80c4c
+679,necklace,3f57d35b,3f7507b2,3f7507b2,3f7507b2
+680,nipple,4096e108,40981fa5,40981fa5,40981fa5
+681,notebook,4015fbbf,401498ef,401498ef,401498ef
+682,obelisk,3eef7b29,3f273def,3f273def,3f273def
+683,oboe,bb6c7d38,bd3b1236,bd3b1236,bd3b1236
+684,ocarina,3fb10bf3,3fa4a277,3fa4a277,3fa4a277
+685,odometer,c026b237,c02e8dae,c02e8dae,c02e8dae
+686,oil filter,bfc412de,bfbbe50a,bfbbe50a,bfbbe50a
+687,organ,c00aed00,c0036f81,c0036f81,c0036f81
+688,oscilloscope,40338fb5,40366678,40366678,40366678
+689,overskirt,bffecd55,c002ea6f,c002ea6f,c002ea6f
+690,oxcart,c01d1b0d,c020c0bc,c020c0bc,c020c0bc
+691,oxygen mask,40349bf3,4026dcf1,4026dcf1,4026dcf1
+692,packet,3f8416e6,3f72d1c5,3f72d1c5,3f72d1c5
+693,paddle,c04937e2,c044d670,c044d670,c044d670
+694,paddlewheel,c079523a,c07bd6f7,c07bd6f7,c07bd6f7
+695,padlock,c0616b83,c05eebf0,c05eebf0,c05eebf0
+696,paintbrush,bfe61005,bfd53acd,bfd53acd,bfd53acd
+697,pajama,407fb7cb,4080963a,4080963a,4080963a
+698,palace,bfbfb2b6,bfbdf661,bfbdf661,bfbdf661
+699,panpipe,bddd6851,be47de75,be47de75,be47de75
+700,paper towel,403de171,4044daa8,4044daa8,4044daa8
+701,parachute,be67f058,be6fcbd6,be6fcbd6,be6fcbd6
+702,parallel bars,bf0ec455,bee9e216,bee9e216,bee9e216
+703,park bench,bf55cdea,bf586deb,bf586deb,bf586deb
+704,parking meter,c01dba6e,c015ce69,c015ce69,c015ce69
+705,passenger car,c03b20f1,c03b9272,c03b9272,c03b9272
+706,patio,c0106e78,c017b056,c017b056,c017b056
+707,pay-phone,c05e6706,c057ae5b,c057ae5b,c057ae5b
+708,pedestal,3f27d1cc,3f36f311,3f36f311,3f36f311
+709,pencil box,40690335,406f4e79,406f4e79,406f4e79
+710,pencil sharpener,3d417da8,3d7cc260,3d7cc260,3d7cc260
+711,perfume,3efa83ee,3f11e922,3f11e922,3f11e922
+712,Petri dish,bfa4d585,bfb0ad08,bfb0ad08,bfb0ad08
+713,photocopier,bf56da2d,bf65c434,bf65c434,bf65c434
+714,pick,bd1a41a0,bd33d3f8,bd33d3f8,bd33d3f8
+715,pickelhaube,3f8df193,3f7bcacf,3f7bcacf,3f7bcacf
+716,picket fence,c007fd1a,c004f888,c004f888,c004f888
+717,pickup,bfa07be1,bfba06fe,bfba06fe,bfba06fe
+718,pier,c09653e9,c098587a,c098587a,c098587a
+719,piggy bank,3fbd74fd,3fab4071,3fab4071,3fab4071
+720,pill bottle,3fc666c2,3fcb849e,3fcb849e,3fcb849e
+721,pillow,4086d3e4,40886a1c,40886a1c,40886a1c
+722,ping-pong ball,409e9262,409bacfa,409bacfa,409bacfa
+723,pinwheel,bfd58bf5,bfe53f03,bfe53f03,bfe53f03
+724,pirate,c05d1c3c,c065f9ff,c065f9ff,c065f9ff
+725,pitcher,3ffed2cf,40064aaf,40064aaf,40064aaf
+726,plane,bfbbd124,bfb968f4,bfb968f4,bfb968f4
+727,planetarium,c02c1145,c02fcddb,c02fcddb,c02fcddb
+728,plastic bag,40149a98,400d9873,400d9873,400d9873
+729,plate rack,3da226ef,3dbada5e,3dbada5e,3dbada5e
+730,plow,c08eaac2,c093eba7,c093eba7,c093eba7
+731,plunger,3fbd3318,3fba0c4a,3fba0c4a,3fba0c4a
+732,Polaroid camera,c030c225,c03c1ae5,c03c1ae5,c03c1ae5
+733,pole,3f06c612,3f2641c6,3f2641c6,3f2641c6
+734,police van,c08ad852,c08f5cc9,c08f5cc9,c08f5cc9
+735,poncho,bf9e540e,bfa1bedf,bfa1bedf,bfa1bedf
+736,pool table,40736dfa,40787156,40787156,40787156
+737,pop bottle,bf8f3d88,bf835ec9,bf835ec9,bf835ec9
+738,pot,bf570e0c,bf5ba7de,bf5ba7de,bf5ba7de
+739,potter's wheel,bf98ec8b,bfabef1b,bfabef1b,bfabef1b
+740,power drill,3fffc4a8,400d0ff1,400d0ff1,400d0ff1
+741,prayer rug,40600816,406ececd,406ececd,406ececd
+742,printer,40687ee5,40667571,40667571,40667571
+743,prison,c014b6ec,c01d8130,c01d8130,c01d8130
+744,projectile,3e0fc0cc,3dfce193,3dfce193,3dfce193
+745,projector,3e8581d8,3e323a9d,3e323a9d,3e323a9d
+746,puck,bf94facb,bf7dbb7c,bf7dbb7c,bf7dbb7c
+747,punching bag,404313af,4047396e,4047396e,4047396e
+748,purse,3f89d0b5,3f89f09b,3f89f09b,3f89f09b
+749,quill,3f4ce73c,3f7a0650,3f7a0650,3f7a0650
+750,quilt,40d88d1e,40da55eb,40da55eb,40da55eb
+751,racer,c018ce64,c028098d,c028098d,c028098d
+752,racket,bf2c634d,bf2f89a2,bf2f89a2,bf2f89a2
+753,radiator,406776e9,406a89c3,406a89c3,406a89c3
+754,radio,3fd88230,3fe72dd1,3fe72dd1,3fe72dd1
+755,radio telescope,c0287344,c02b2a3d,c02b2a3d,c02b2a3d
+756,rain barrel,bd722430,3c2a1c08,3c2a1c08,3c2a1c08
+757,recreational vehicle,c018a912,c02504c1,c02504c1,c02504c1
+758,reel,bfa7920b,bf9e0171,bf9e0171,bf9e0171
+759,reflex camera,bf0b42ec,bf09a27a,bf09a27a,bf09a27a
+760,refrigerator,bfbb5707,bfbafb20,bfbafb20,bfbafb20
+761,remote control,40bd29a6,40c3eb37,40c3eb37,40c3eb37
+762,restaurant,3f281bb3,3f1e2421,3f1e2421,3f1e2421
+763,revolver,3f72f07f,3f7c1ae4,3f7c1ae4,3f7c1ae4
+764,rifle,40202ad6,4024258b,4024258b,4024258b
+765,rocking chair,3fd020ed,3fcb6744,3fcb6744,3fcb6744
+766,rotisserie,3fa22673,3f8d2f0b,3f8d2f0b,3f8d2f0b
+767,rubber eraser,3f894948,3f96da61,3f96da61,3f96da61
+768,rugby ball,402e298e,402c7b91,402c7b91,402c7b91
+769,rule,4039b794,4042e41a,4042e41a,4042e41a
+770,running shoe,4039e249,404377c3,404377c3,404377c3
+771,safe,bfd10584,bfc94a56,bfc94a56,bfc94a56
+772,safety pin,3fd08825,3fdb96c4,3fdb96c4,3fdb96c4
+773,saltshaker,3f17801c,3f459df4,3f459df4,3f459df4
+774,sandal,3dd6f022,3d681300,3d681300,3d681300
+775,sarong,bcff1e9e,bde78bd2,bde78bd2,bde78bd2
+776,sax,3e532f88,3e15d533,3e15d533,3e15d533
+777,scabbard,400f2e9f,4016f61d,4016f61d,4016f61d
+778,scale,be56bce2,3c137da2,3c137da2,3c137da2
+779,school bus,bfb241fa,bfcdd4ab,bfcdd4ab,bfcdd4ab
+780,schooner,c0a84a2c,c0a943d0,c0a943d0,c0a943d0
+781,scoreboard,bf00e72a,bf4d30db,bf4d30db,bf4d30db
+782,screen,40744179,4068af2b,4068af2b,4068af2b
+783,screw,3e86afb7,3ef9c4ed,3ef9c4ed,3ef9c4ed
+784,screwdriver,402c360c,402e7bdf,402e7bdf,402e7bdf
+785,seat belt,408d517b,4087c0e8,4087c0e8,4087c0e8
+786,sewing machine,40025267,40019312,40019312,40019312
+787,shield,3f52402d,3f6d9e0a,3f6d9e0a,3f6d9e0a
+788,shoe shop,3fc5d356,3fd2a91c,3fd2a91c,3fd2a91c
+789,shoji,3fc81d8e,3fcdc6e2,3fcdc6e2,3fcdc6e2
+790,shopping basket,401a90c7,401d30f5,401d30f5,401d30f5
+791,shopping cart,be1f79c7,bd8b9fd5,bd8b9fd5,bd8b9fd5
+792,shovel,c03a2dd6,c040d709,c040d709,c040d709
+793,shower cap,3fa4693e,3f96748e,3f96748e,3f96748e
+794,shower curtain,3fdbafa1,3fdd7425,3fdd7425,3fdd7425
+795,ski,3d588fca,3e0ac382,3e0ac382,3e0ac382
+796,ski mask,3fdd7fde,3fc50d8f,3fc50d8f,3fc50d8f
+797,sleeping bag,40b100ff,40b969c3,40b969c3,40b969c3
+798,slide rule,bff81c18,bfe2cc64,bfe2cc64,bfe2cc64
+799,sliding door,3fbe0ce6,3fc87039,3fc87039,3fc87039
+800,slot,3eb52d03,3e3fa5c6,3e3fa5c6,3e3fa5c6
+801,snorkel,bfbfa1ae,bfc05949,bfc05949,bfc05949
+802,snowmobile,c05fa189,c06d7b9f,c06d7b9f,c06d7b9f
+803,snowplow,c090f885,c096ca28,c096ca28,c096ca28
+804,soap dispenser,bd8d0a6c,bdd930a5,bdd930a5,bdd930a5
+805,soccer ball,3fb26c92,3fb48e6d,3fb48e6d,3fb48e6d
+806,sock,402d5884,402b471d,402b471d,402b471d
+807,solar dish,c08dddc8,c0909e05,c0909e05,c0909e05
+808,sombrero,3fe731c4,3fe1a1f3,3fe1a1f3,3fe1a1f3
+809,soup bowl,3fdbbab3,3fe08654,3fe08654,3fe08654
+810,space bar,3cb14a9f,bc5a623f,bc5a623f,bc5a623f
+811,space heater,40bbb005,40c176f9,40c176f9,40c176f9
+812,space shuttle,bffd7f28,c0084a1b,c0084a1b,c0084a1b
+813,spatula,bf165003,bf1f92db,bf1f92db,bf1f92db
+814,speedboat,c0528641,c0604afe,c0604afe,c0604afe
+815,spider web,bf81d67c,bf4cdc3b,bf4cdc3b,bf4cdc3b
+816,spindle,400eafc8,40133232,40133232,40133232
+817,sports car,bfeaf8b2,c00776de,c00776de,c00776de
+818,spotlight,404b9d35,404a7799,404a7799,404a7799
+819,stage,3f90dc98,3f991cdc,3f991cdc,3f991cdc
+820,steam locomotive,c09ab9b8,c09a9db7,c09a9db7,c09a9db7
+821,steel arch bridge,bfb3d719,bfc67515,bfc67515,bfc67515
+822,steel drum,bf30069e,bf3e7c16,bf3e7c16,bf3e7c16
+823,stethoscope,3f9293b2,3f907fc2,3f907fc2,3f907fc2
+824,stole,3fdf8d30,3fe26a27,3fe26a27,3fe26a27
+825,stone wall,bfbcb8e7,bfbaeadf,bfbaeadf,bfbaeadf
+826,stopwatch,bf7c6d08,bf87e30c,bf87e30c,bf87e30c
+827,stove,bff1f40d,bffa961f,bffa961f,bffa961f
+828,strainer,3d17c445,3e4167c7,3e4167c7,3e4167c7
+829,streetcar,bf9eb2d0,bfb884a3,bfb884a3,bfb884a3
+830,stretcher,406289f9,405ce95e,405ce95e,405ce95e
+831,studio couch,40a6a4ca,40aaa61c,40aaa61c,40aaa61c
+832,stupa,bfdf6d60,bfd41347,bfd41347,bfd41347
+833,submarine,c0a4c4f3,c0a5b5aa,c0a5b5aa,c0a5b5aa
+834,suit,c00d32b1,c01cfd3d,c01cfd3d,c01cfd3d
+835,sundial,bfa6ecff,bf901581,bf901581,bf901581
+836,sunglass,3f92af4e,3f7c6ac2,3f7c6ac2,3f7c6ac2
+837,sunglasses,4052c991,4050f14c,4050f14c,4050f14c
+838,sunscreen,bc373bec,be136f6c,be136f6c,be136f6c
+839,suspension bridge,c0595ab1,c04fff86,c04fff86,c04fff86
+840,swab,4047f91d,4054f669,4054f669,4054f669
+841,sweatshirt,400f3b5b,400b1411,400b1411,400b1411
+842,swimming trunks,bef68df6,beed7765,beed7765,beed7765
+843,swing,be301ca6,bd5646aa,bd5646aa,bd5646aa
+844,switch,bfb4b0c8,bfabc2c7,bfabc2c7,bfabc2c7
+845,syringe,400d01f2,401035f6,401035f6,401035f6
+846,table lamp,403c229d,403ef6b5,403ef6b5,403ef6b5
+847,tank,bfb7c5f8,bfc5b2e3,bfc5b2e3,bfc5b2e3
+848,tape player,bf3b9a77,bf481726,bf481726,bf481726
+849,teapot,3dbf0352,3e49f214,3e49f214,3e49f214
+850,teddy,406fc746,406a4ea1,406a4ea1,406a4ea1
+851,television,40894c95,40815843,40815843,40815843
+852,tennis ball,408b950f,408b8729,408b8729,408b8729
+853,thatch,c03531d7,c02eccd6,c02eccd6,c02eccd6
+854,theater curtain,4037466c,40359763,40359763,40359763
+855,thimble,40188ed9,402741f4,402741f4,402741f4
+856,thresher,bfe0e40e,bff3b2f2,bff3b2f2,bff3b2f2
+857,throne,406987da,406c1082,406c1082,406c1082
+858,tile roof,c00a5cca,bfed0baa,bfed0baa,bfed0baa
+859,toaster,3fa6ba00,3fa93fed,3fa93fed,3fa93fed
+860,tobacco shop,bf206761,bf4a73f5,bf4a73f5,bf4a73f5
+861,toilet seat,4012d045,400b91b3,400b91b3,400b91b3
+862,torch,bf3af288,bf4bbb03,bf4bbb03,bf4bbb03
+863,totem pole,bffa570a,bffc5ff6,bffc5ff6,bffc5ff6
+864,tow truck,c07f5c57,c0885be5,c0885be5,c0885be5
+865,toyshop,402f9e2e,402f7143,402f7143,402f7143
+866,tractor,bf8be892,bfa09521,bfa09521,bfa09521
+867,trailer truck,c07bf994,c086275b,c086275b,c086275b
+868,tray,40008fe4,400acc0f,400acc0f,400acc0f
+869,trench coat,c07f1c17,c081fcca,c081fcca,c081fcca
+870,tricycle,3fa46cd4,3fa8291e,3fa8291e,3fa8291e
+871,trimaran,c0424a08,c0458345,c0458345,c0458345
+872,tripod,bf424c7a,bf28055c,bf28055c,bf28055c
+873,triumphal arch,3df50bb2,3e5a67e0,3e5a67e0,3e5a67e0
+874,trolleybus,c058af60,c05b574c,c05b574c,c05b574c
+875,trombone,bf8cbabc,bf8691c4,bf8691c4,bf8691c4
+876,tub,40048158,4006dc1f,4006dc1f,4006dc1f
+877,turnstile,c05a07d9,c0639978,c0639978,c0639978
+878,typewriter keyboard,bfb1d442,bfab98e2,bfab98e2,bfab98e2
+879,umbrella,3f1c2eac,3f22f5d1,3f22f5d1,3f22f5d1
+880,unicycle,3e88466c,3eb572d5,3eb572d5,3eb572d5
+881,upright,bf054722,bef870d4,bef870d4,bef870d4
+882,vacuum,40465d8f,4051122f,4051122f,4051122f
+883,vase,3f654774,3f5c9900,3f5c9900,3f5c9900
+884,vault,bff0ca6a,bfded789,bfded789,bfded789
+885,velvet,403ea97c,40426a94,40426a94,40426a94
+886,vending machine,bf9bf60b,bfafba4e,bfafba4e,bfafba4e
+887,vestment,be89658b,beca7d28,beca7d28,beca7d28
+888,viaduct,c03b2a2b,c048be54,c048be54,c048be54
+889,violin,402f06f7,4033164e,4033164e,4033164e
+890,volleyball,c003521f,c0069e6b,c0069e6b,c0069e6b
+891,waffle iron,3ec8bae0,3ea1f64e,3ea1f64e,3ea1f64e
+892,wall clock,bea1c0c6,bed6b835,bed6b835,bed6b835
+893,wallet,3f0481ad,3f1b1220,3f1b1220,3f1b1220
+894,wardrobe,3fd888c9,3fe4762f,3fe4762f,3fe4762f
+895,warplane,c028cca7,c02bb24a,c02bb24a,c02bb24a
+896,washbasin,3fcd9e58,3fd1da0e,3fd1da0e,3fd1da0e
+897,washer,3fa3cce9,3f9d0c04,3f9d0c04,3f9d0c04
+898,water bottle,400d2671,40117795,40117795,40117795
+899,water jug,3fa07a8d,3f9b4dee,3f9b4dee,3f9b4dee
+900,water tower,c00291fd,c0017ae7,c0017ae7,c0017ae7
+901,whiskey jug,c01a51d3,c01bf162,c01bf162,c01bf162
+902,whistle,3eb69a53,3e8ef4df,3e8ef4df,3e8ef4df
+903,wig,bf40082e,bf836c6d,bf836c6d,bf836c6d
+904,window screen,4055db46,4054ee72,4054ee72,4054ee72
+905,window shade,3f74137c,3f609dbc,3f609dbc,3f609dbc
+906,Windsor tie,bf02a6a6,bf3b4cd3,bf3b4cd3,bf3b4cd3
+907,wine bottle,3ca1d230,3e531b32,3e531b32,3e531b32
+908,wing,c071457e,c07404b0,c07404b0,c07404b0
+909,wok,bf519946,bf7a2968,bf7a2968,bf7a2968
+910,wooden spoon,bf428e8c,bf355c56,bf355c56,bf355c56
+911,wool,3ff0d9da,3feda87e,3feda87e,3feda87e
+912,worm fence,c0a12343,c0a2105f,c0a2105f,c0a2105f
+913,wreck,c0989640,c099cc20,c099cc20,c099cc20
+914,yawl,c0b8968c,c0b75f4d,c0b75f4d,c0b75f4d
+915,yurt,c0764fed,c06d05ca,c06d05ca,c06d05ca
+916,web site,3f62dcea,3f123625,3f123625,3f123625
+917,comic book,406f4d57,4070e63e,4070e63e,4070e63e
+918,crossword puzzle,40920236,409470cc,409470cc,409470cc
+919,street sign,bd43ad22,bd320682,bd320682,bd320682
+920,traffic light,bff7afd6,bff62b77,bff62b77,bff62b77
+921,book jacket,40348ea6,40422a83,40422a83,40422a83
+922,menu,3fe7e6df,3ff11b64,3ff11b64,3ff11b64
+923,plate,3ffe3814,3fec0ac5,3fec0ac5,3fec0ac5
+924,guacamole,3e49e2bd,3ded5d64,3ded5d64,3ded5d64
+925,consomme,bf301353,bf519307,bf519307,bf519307
+926,hot pot,bfbdbdfa,bfc9c04b,bfc9c04b,bfc9c04b
+927,trifle,bf2216cb,bf0f5d57,bf0f5d57,bf0f5d57
+928,ice cream,3e634686,3e3dbc55,3e3dbc55,3e3dbc55
+929,ice lolly,4020d1d0,401fc4d0,401fc4d0,401fc4d0
+930,French loaf,bf81dcfb,bf8b8a73,bf8b8a73,bf8b8a73
+931,bagel,bfabbe03,bfaaffe8,bfaaffe8,bfaaffe8
+932,pretzel,c01ca88b,c01f10e2,c01f10e2,c01f10e2
+933,cheeseburger,bd8f86ac,bd75174a,bd75174a,bd75174a
+934,hotdog,bedde4b0,befae684,befae684,befae684
+935,mashed potato,bf44c16d,bf38f1a2,bf38f1a2,bf38f1a2
+936,head cabbage,bf2ca86f,bf339699,bf339699,bf339699
+937,broccoli,3e1fa5d9,3e0be924,3e0be924,3e0be924
+938,cauliflower,3f28b437,3f29a292,3f29a292,3f29a292
+939,zucchini,3ff94589,4007bcd0,4007bcd0,4007bcd0
+940,spaghetti squash,3f1d4929,3f1883f4,3f1883f4,3f1883f4
+941,acorn squash,40385101,40425f83,40425f83,40425f83
+942,butternut squash,3f301db1,3f30038b,3f30038b,3f30038b
+943,cucumber,3f899472,3fa7d33e,3fa7d33e,3fa7d33e
+944,artichoke,3c92deb2,3a6e67d0,3a6e67d0,3a6e67d0
+945,bell pepper,3fbd5275,3fc3f5f1,3fc3f5f1,3fc3f5f1
+946,cardoon,bfaaa8dd,bfb13120,bfb13120,bfb13120
+947,mushroom,be55713c,be471b18,be471b18,be471b18
+948,Granny Smith,3db808ec,3e075389,3e075389,3e075389
+949,strawberry,c02525c1,c0235b72,c0235b72,c0235b72
+950,orange,bfc307cd,bfcb51d4,bfcb51d4,bfcb51d4
+951,lemon,c0485548,c04914a6,c04914a6,c04914a6
+952,fig,bfde6664,bfde4dab,bfde4dab,bfde4dab
+953,pineapple,bf21b8a8,bf1af722,bf1af722,bf1af722
+954,banana,4058c224,40678b72,40678b72,40678b72
+955,jackfruit,c03a687c,c0436161,c0436161,c0436161
+956,custard apple,bdb76bd0,bd9ee40a,bd9ee40a,bd9ee40a
+957,pomegranate,401a5a06,40279382,40279382,40279382
+958,hay,bea591fd,be78cb7d,be78cb7d,be78cb7d
+959,carbonara,bebfe28c,bec0b241,bec0b241,bec0b241
+960,chocolate sauce,bf6dfdec,bf6c0d58,bf6c0d58,bf6c0d58
+961,dough,3f22c9de,3f27f237,3f27f237,3f27f237
+962,meat loaf,3f367b53,3f332c8a,3f332c8a,3f332c8a
+963,pizza,3feb8c74,3ff8e105,3ff8e105,3ff8e105
+964,potpie,bf1e0f2d,bf363931,bf363931,bf363931
+965,burrito,407454f5,4076371e,4076371e,4076371e
+966,red wine,3fb68bb2,3fc23932,3fc23932,3fc23932
+967,espresso,c0486beb,c0487127,c0487127,c0487127
+968,cup,3fd83982,3fdacd45,3fdacd45,3fdacd45
+969,eggnog,3f62c0c6,3f5568cd,3f5568cd,3f5568cd
+970,alp,c0234622,c0230e54,c0230e54,c0230e54
+971,bubble,be9e8af1,bea13f78,bea13f78,bea13f78
+972,cliff,c0206c5a,c02b9aec,c02b9aec,c02b9aec
+973,coral reef,c02b0756,c030dc6d,c030dc6d,c030dc6d
+974,geyser,c06edfc9,c075248c,c075248c,c075248c
+975,lakeside,c003789f,c00f0f9c,c00f0f9c,c00f0f9c
+976,promontory,c0552e03,c05c1177,c05c1177,c05c1177
+977,sandbar,bfca923d,bfd1368d,bfd1368d,bfd1368d
+978,seashore,bd3e95fa,bd2b01a3,bd2b01a3,bd2b01a3
+979,valley,c047bbd8,c04fe454,c04fe454,c04fe454
+980,volcano,c08b9cbf,c08e3396,c08e3396,c08e3396
+981,ballplayer,3fcc3ba0,3fbaf63a,3fbaf63a,3fbaf63a
+982,groom,bf666e1b,bf85d25f,bf85d25f,bf85d25f
+983,scuba diver,c0811a1f,c0826c3d,c0826c3d,c0826c3d
+984,rapeseed,c055d28e,c05905d3,c05905d3,c05905d3
+985,daisy,c021212b,c02f1561,c02f1561,c02f1561
+986,yellow lady's slipper,c0980644,c09a6265,c09a6265,c09a6265
+987,corn,3fc5f4e6,3fc8b187,3fc8b187,3fc8b187
+988,acorn,3f68a92b,3f8a961d,3f8a961d,3f8a961d
+989,hip,bf10c2b4,becff2de,becff2de,becff2de
+990,buckeye,3e114418,3e900e49,3e900e49,3e900e49
+991,coral fungus,c0750bb6,c0765452,c0765452,c0765452
+992,agaric,c0178bff,c016c71a,c016c71a,c016c71a
+993,gyromitra,c0403cab,c0466278,c0466278,c0466278
+994,stinkhorn,c0263e89,c01fd591,c01fd591,c01fd591
+995,earthstar,c00d9d0c,c0111cf5,c0111cf5,c0111cf5
+996,hen-of-the-woods,3e8bf6f2,3e5f224c,3e5f224c,3e5f224c
+997,bolete,3f8b0b43,3f8a1586,3f8a1586,3f8a1586
+998,ear,3f279d28,3f259c39,3f259c39,3f259c39
+999,toilet tissue,3f92a4eb,3f9a597b,3f9a597b,3f9a597b
