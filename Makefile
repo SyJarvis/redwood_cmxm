@@ -61,8 +61,9 @@ export COCOTB_TESTCASE = $(TESTCASE)
 ifeq ($(SVA),1)
 SVA_DIR = $(SIM_BUILD)/
 SVA_LOG = $(SVA_DIR)$(basename $(notdir $(COCOTB_RESULTS_FILE))).log
+export CMXM_BENCH_CSV ?= $(SVA_DIR)benchmark.csv
 # 只对仿真追加 bind 文件。
-regression: VERILOG_SOURCES += $(CURDIR)/tb/cmxm_protocol_sva.sv
+regression benchmark: VERILOG_SOURCES += $(CURDIR)/tb/cmxm_protocol_sva.sv
 CHECK_SVA = awk '/^CMXM_PROTOCOL_SVA_ACTIVE$$/ { active++ } \
 	/CMXM_SVA_|Assertion failed|Fatal:|%Error|^make.*\(ignored\)/ { failed = 1 } \
 	END { if (active != 1 || failed) { print "SVA 启动标记异常或仿真失败，请检查", FILENAME; exit 1 } }' "$(SVA_LOG)" &&
@@ -71,11 +72,17 @@ endif
 COCOTB_MAKE = $(MAKE) --no-print-directory -f "$$(cocotb-config --makefiles)/Makefile.sim"
 CHECK = $(CHECK_SVA) python3 tb/check_results.py "$(COCOTB_RESULTS_FILE)" "$(MODULE)" "$(TESTCASE)"
 
-.PHONY: sim assertions regression check cov_report clean
+.PHONY: sim assertions regression benchmark check cov_report clean
 sim assertions: regression
 
+benchmark: MODULE = test_cmxm_perf
+benchmark: COCOTB_RESULTS_FILE = $(SVA_DIR)benchmark.xml
+ifeq ($(COV),1)
+benchmark: SIM_BUILD := $(SIM_BUILD)-benchmark
+endif
+
 # 先清理旧 XML 再启动仿真。cocotb 1.9 可能在用例失败时返回 0。
-regression:
+regression benchmark:
 	$(RM) "$(COCOTB_RESULTS_FILE)"
 ifeq ($(SVA),1)
 	@mkdir -p "$(SIM_BUILD)"

@@ -21,6 +21,7 @@ TESTS = {
         "test_full_address_ranges",
         "test_vp06_queue_saturation",
     },
+    "test_cmxm_perf": {"test_performance"},
 }
 
 

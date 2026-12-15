@@ -9,7 +9,8 @@ redwood_cmxm/
 ├── Makefile
 ├── requirements.txt
 ├── docs/
-│   └── cmxm_spec.md
+│   ├── cmxm_spec.md
+│   └── data/  # 测量数据
 ├── rtl/
 │   ├── cmxm_pkg.sv
 │   ├── cmxm_fifo.sv
@@ -22,6 +23,7 @@ redwood_cmxm/
     ├── cmxm_protocol_sva.sv  # 仿真专用协议断言
     ├── test_cmxm.py       # Driver / Monitor / Scoreboard 和 5 个基础用例
     ├── test_cmxm_extra.py # 请求时序、边界、复位、地址和队列饱和等 7 个扩展用例
+    ├── test_cmxm_perf.py  # 独立性能测试
     └── check_results.py   # 核对 XML 用例清单和执行结果
 ```
 
@@ -58,11 +60,12 @@ make cov_report          # Verilator 逐行标注输出至 cov_annotated/
 ```bash
 make assertions
 make SVA=1 check         # 复查断言日志和功能 XML
+make SVA=1 benchmark
 make COV=1 assertions
 make COV=1 SVA=1 cov_report
 ```
 
-启用 SVA 后，功能日志和 XML 默认保存在 `sim_build/verilator-cov0-waves0-sva/` 下的 `results.log` 和 `results.xml`。检查要求日志中恰有一次 `CMXM_PROTOCOL_SVA_ACTIVE` 且无断言失败。
+启用 SVA 后，功能日志和 XML 默认保存在 `sim_build/verilator-cov0-waves0-sva/` 下的 `results.log` 和 `results.xml`。检查要求日志中恰有一次 `CMXM_PROTOCOL_SVA_ACTIVE` 且无断言失败。性能测试另存 `benchmark.log`、`benchmark.xml` 和 `benchmark.csv`。
 
 ### EDA 服务器 VCS
 
@@ -74,8 +77,18 @@ make SIM=vcs COV=1 regression
 make SIM=vcs cov_report  # URG 报告输出至 urg_report/
 make SIM=vcs assertions
 make SIM=vcs SVA=1 check
+make SIM=vcs SVA=1 benchmark
 make SIM=vcs COV=1 assertions
 make SIM=vcs COV=1 SVA=1 cov_report
 ```
 
 编译目录按仿真器、覆盖率、波形和断言开关隔离。例如 VCS 同时开启覆盖率和断言时，覆盖库为 `sim_build/vcs-cov1-waves0-sva/simv.vdb`。复查和生成报告时沿用相同开关。不同配置共用报告输出目录，请先保留需要的报告。Verilator 为二态仿真，涉及 X 态的检查需要 VCS 四态复核。
+
+### 性能测试
+
+```bash
+make benchmark
+CMXM_BENCH_CSV=benchmark-vcs.csv make SIM=vcs benchmark
+```
+
+性能测试只运行 `test_performance`，保留功能回归结果。关闭 SVA 时，`benchmark.xml` 和 `benchmark.csv` 默认写入项目根目录。可用环境变量 `CMXM_BENCH_CSV` 指定 CSV 路径。`COV=1` 时性能测试使用带 `-benchmark` 后缀的编译目录，`cov_report` 继续读取功能仿真数据。

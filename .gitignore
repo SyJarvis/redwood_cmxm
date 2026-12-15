@@ -2,6 +2,8 @@
 /tb/__pycache__/
 /sim_build/
 /results.xml
+/benchmark.xml
+/benchmark.csv
 /dump.fst
 /cov_annotated/
 /urg_report/
