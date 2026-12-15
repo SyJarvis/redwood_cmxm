@@ -144,17 +144,21 @@ module cmxm_array
   generate
     for (gi = 0; gi < ARRAY_M; gi++) begin : gen_pe_row
       for (gj = 0; gj < ARRAY_N; gj++) begin : gen_pe_col
+        // 首列/首行直接取 skew 输入，未选中的邻接端口也必须使用合法下标。
+        localparam int LEFT  = (gj == 0) ? 0 : gj - 1;
+        localparam int ABOVE = (gi == 0) ? 0 : gi - 1;
+
         cmxm_pe u_pe (
           .clk         (clk),
           .rst_n       (rst_n),
           .pipe_en     (pipe_en),
           .flush       (flush),
           .mode        (mode),
-          .a_sys_in    ((gj == 0) ? a_skewed[gi]   : pe_a_out[gi][gj-1]),
-          .b_sys_in    ((gi == 0) ? b_skewed[gj]   : pe_b_out[gi-1][gj]),
-          .valid_in    ((gj == 0) ? vld_skewed[gi] : pe_vld_out[gi][gj-1]),
-          .clear_in    ((gj == 0) ? clr_skewed[gi] : pe_clr_out[gi][gj-1]),
-          .last_in     ((gj == 0) ? lst_skewed[gi] : pe_lst_out[gi][gj-1]),
+          .a_sys_in    ((gj == 0) ? a_skewed[gi]   : pe_a_out[gi][LEFT]),
+          .b_sys_in    ((gi == 0) ? b_skewed[gj]   : pe_b_out[ABOVE][gj]),
+          .valid_in    ((gj == 0) ? vld_skewed[gi] : pe_vld_out[gi][LEFT]),
+          .clear_in    ((gj == 0) ? clr_skewed[gi] : pe_clr_out[gi][LEFT]),
+          .last_in     ((gj == 0) ? lst_skewed[gi] : pe_lst_out[gi][LEFT]),
           .a_bcast_in  (a_gemv_masked[gi]),
           .b_direct_in (b_gemv_masked[gi][gj]),
           .a_sys_out   (pe_a_out[gi][gj]),
@@ -233,9 +237,9 @@ module cmxm_array
       gemv_done_q <= s2_valid && s2_last;
       if (s2_valid) begin
         for (int j = 0; j < ARRAY_N; j++) begin
-          logic signed [DW_ACC-1:0] s2_ext;
-          s2_ext     = {{12{s2_sum[j][19]}}, s2_sum[j]};
-          col_acc[j] <= s2_clear ? s2_ext : (col_acc[j] + s2_ext);
+          // s2_sum 的元素为有符号 20 位，定宽转换时符号扩展到 DW_ACC 位。
+          col_acc[j] <= s2_clear ? DW_ACC'(s2_sum[j])
+                                 : (col_acc[j] + DW_ACC'(s2_sum[j]));
         end
       end
     end

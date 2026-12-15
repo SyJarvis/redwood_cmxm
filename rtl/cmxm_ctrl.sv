@@ -61,8 +61,21 @@ module cmxm_ctrl
     S_DRAIN   = 2'd2
   } state_t;
 
-  state_t      state;
-  task_desc_t  cur_desc;
+  // 只保存跨 Tile 仍需使用的字段。A 基址和 M 在弹出时直接装入独立计数器。
+  typedef struct packed {
+    logic [16:0]       b_tile_stride;
+    logic [16:0]       a_tile_stride;
+    logic [ADDR_W-1:0] b_base_addr;
+    logic [15:0]       k_dim;
+    logic [15:0]       n_dim;
+    logic              mode;
+    logic [3:0]        task_id;
+  } active_task_t;
+
+  state_t       state;
+  active_task_t cur_desc;
+  logic [2:0]   reserved_unused;
+  assign reserved_unused = task_fifo_dout.reserved_0;
 
   // M/N 剩余维度与当前 Tile 基址
   logic [15:0]       m_rem;
@@ -84,14 +97,10 @@ module cmxm_ctrl
   logic [1:0]        b_inflight_cnt;
 
   // 辅助组合量：新任务与当前任务的 ceil(K/8)
-  logic [15:0] new_k_m1, new_k_groups;
-  logic [15:0] cur_k_m1, cur_k_groups;
+  logic [15:0] new_k_groups, cur_k_groups;
 
-  assign new_k_m1     = task_fifo_dout.k_dim - 16'd1;
-  assign new_k_groups = {3'b0, new_k_m1[15:3]} + 16'd1;
-
-  assign cur_k_m1     = cur_desc.k_dim - 16'd1;
-  assign cur_k_groups = {3'b0, cur_k_m1[15:3]} + 16'd1;
+  assign new_k_groups = ((task_fifo_dout.k_dim - 16'd1) >> 3) + 16'd1;
+  assign cur_k_groups = ((cur_desc.k_dim - 16'd1) >> 3) + 16'd1;
 
   // 当前 Tile 有效行列与边界标志
   logic [3:0] valid_rows;
@@ -206,10 +215,19 @@ module cmxm_ctrl
       a_inflight_cnt <= a_inflight_cnt + {1'b0, a_req_fire} - {1'b0, cmem_a_rvalid};
       b_inflight_cnt <= b_inflight_cnt + {1'b0, b_req_fire} - {1'b0, cmem_b_rvalid};
 
+      if (task_fifo_pop) begin
+        cur_desc.b_tile_stride <= task_fifo_dout.b_tile_stride;
+        cur_desc.a_tile_stride <= task_fifo_dout.a_tile_stride;
+        cur_desc.b_base_addr   <= task_fifo_dout.b_base_addr;
+        cur_desc.k_dim         <= task_fifo_dout.k_dim;
+        cur_desc.n_dim         <= task_fifo_dout.n_dim;
+        cur_desc.mode          <= task_fifo_dout.mode;
+        cur_desc.task_id       <= task_fifo_dout.task_id;
+      end
+
       case (state)
         S_IDLE: begin
           if (task_fifo_pop) begin
-            cur_desc     <= task_fifo_dout;
             m_rem        <= (task_fifo_dout.mode == MODE_GEMV) ? 16'd1 : task_fifo_dout.m_dim;
             n_rem        <= task_fifo_dout.n_dim;
             a_mtile_base <= task_fifo_dout.a_base_addr;
@@ -273,7 +291,6 @@ module cmxm_ctrl
               state        <= S_COMPUTE;
             end else if (task_fifo_pop) begin
               // 当前任务结束，立即无缝启动队列中的下一条任务
-              cur_desc     <= task_fifo_dout;
               m_rem        <= (task_fifo_dout.mode == MODE_GEMV) ? 16'd1 : task_fifo_dout.m_dim;
               n_rem        <= task_fifo_dout.n_dim;
               a_mtile_base <= task_fifo_dout.a_base_addr;
