@@ -20,7 +20,10 @@ redwood_cmxm/
 │   ├── cmxm_tasks.sv      # 任务数量、顺序及完成时序
 │   └── cmxm_fifos.sv      # 4 种实际 FIFO 配置
 ├── scripts/
-│   └── cmxm_lint.tcl
+│   ├── cmxm_lint.tcl
+│   ├── cmxm_constraints.tcl  # 综合与时序共用约束
+│   ├── cmxm_dc.tcl
+│   └── cmxm_sta.tcl
 ├── rtl/
 │   ├── cmxm_pkg.sv
 │   ├── cmxm_fifo.sv

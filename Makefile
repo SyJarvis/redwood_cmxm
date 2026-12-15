@@ -120,3 +120,52 @@ spyglass: scripts/cmxm_lint.tcl
 	awk '/Reported Messages:/ { print; $$1 = $$1; seen = 1; \
 	    if ($$0 !~ /Reported Messages: 0 Fatals?, 0 Errors?, [0-9]+ Warnings?, [0-9]+ Infos?$$/) bad = 1 \
 	} END { exit (!seen || bad) }' sg_run.log
+
+.PHONY: synth
+synth: export PERIOD_NS ?= 4.0
+synth: scripts/cmxm_dc.tcl scripts/cmxm_constraints.tcl
+	@set -e; \
+	test -f "$$TARGET_DB" && test -s "$$TARGET_DB" || { echo "请指定 TARGET_DB=/path/to/library.db" >&2; exit 1; }; \
+	case "$$TARGET_DB" in /*) ;; *) export TARGET_DB="$$PWD/$$TARGET_DB";; esac; \
+	mkdir -p sim_build; \
+	work=$$(mktemp -d sim_build/synth.XXXXXXXX); \
+	echo "CMXM_SYNTH_DIR=$$PWD/$$work"; \
+	printf '%s\n' $(VERILOG_SOURCES) > "$$work/rtl.f"; \
+	cp $^ "$$work/"; \
+	cd "$$work"; \
+	dc_shell -f cmxm_dc.tcl > dc.log 2>&1 || { rc=$$?; tail -n 30 dc.log; exit "$$rc"; }; \
+	for f in cmxm_top.v cmxm_top.sdc mapping.rpt check_design.rpt check_timing.rpt \
+	         area.rpt qor.rpt timing_max.rpt timing_min.rpt violations.rpt power.rpt; do \
+	    test -s "$$f" || { echo "缺少有效输出 $$f，请检查 dc.log" >&2; exit 1; }; \
+	done; \
+	awk '/^[[:space:]]*(Error|ERROR|Fatal|FATAL):/ { print; bad = 1 } \
+	    FILENAME == "mapping.rpt" && /^clocks=1 unmapped=0 blackboxes=0 latches=[0-9]+$$/ { print; mapped++ } \
+	    FILENAME == "dc.log" && /^CMXM_SYNTH_DONE$$/ { done++ } \
+	    END { if (bad || mapped != 1 || done != 1) { print "综合失败，请检查 dc.log 和 mapping.rpt"; exit 1 } }' dc.log *.rpt
+
+.PHONY: sta
+sta: export PERIODS_NS ?= 4 3 2.5 2 1.75 1.5 1.25 1 0.8 0.6
+sta: scripts/cmxm_sta.tcl scripts/cmxm_constraints.tcl
+	@set -e; \
+	test -f "$$TARGET_DB" && test -s "$$TARGET_DB" || { echo "请指定 TARGET_DB=/path/to/library.db" >&2; exit 1; }; \
+	test -f "$$NETLIST" && test -s "$$NETLIST" || { echo "请指定 NETLIST=/path/to/cmxm_top.v" >&2; exit 1; }; \
+	case "$$TARGET_DB" in /*) ;; *) export TARGET_DB="$$PWD/$$TARGET_DB";; esac; \
+	case "$$NETLIST" in /*) ;; *) export NETLIST="$$PWD/$$NETLIST";; esac; \
+	mkdir -p sim_build; \
+	work=$$(mktemp -d sim_build/sta.XXXXXXXX); \
+	echo "CMXM_STA_DIR=$$PWD/$$work"; \
+	cp $^ "$$work/"; \
+	cd "$$work"; \
+	pt_shell -f cmxm_sta.tcl > pt.log 2>&1 || { rc=$$?; tail -n 30 pt.log; exit "$$rc"; }; \
+	n=0; files="pt.log sweep.csv units.rpt check_timing.rpt analysis_coverage.rpt"; \
+	for p in $$PERIODS_NS; do \
+	    n=$$((n + 1)); dir=$$(printf 'p%02d' "$$n"); \
+	    files="$$files $$dir/timing_max.rpt $$dir/timing_min.rpt $$dir/violations.rpt"; \
+	done; \
+	for f in $$files; do \
+	    test -s "$$f" || { echo "缺少有效输出 $$f，请检查 pt.log" >&2; exit 1; }; \
+	done; \
+	awk -F, -v n="$$n" '/^[[:space:]]*(Error|ERROR|Fatal|FATAL):/ { print; bad = 1 } \
+	    FILENAME == "pt.log" && /^CMXM_STA_DONE$$/ { done++ } \
+	    FILENAME == "sweep.csv" { print; if (FNR > 1) { rows++; if (NF != 10 || $$6 !~ /^(MET|VIOLATED)$$/) bad = 1 } } \
+	    END { if (bad || done != 1 || !n || rows != n) { print "时序扫描失败，请检查 pt.log 和 sweep.csv"; exit 1 } }' $$files
