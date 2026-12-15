@@ -11,6 +11,12 @@ redwood_cmxm/
 ├── docs/
 │   ├── cmxm_spec.md
 │   └── data/  # 测量数据
+├── formal/
+│   ├── requirements.txt
+│   ├── run.py
+│   ├── cmxm_control.sv    # 控制与预取
+│   ├── cmxm_tasks.sv      # 任务数量、顺序及完成时序
+│   └── cmxm_fifos.sv      # 4 种实际 FIFO 配置
 ├── rtl/
 │   ├── cmxm_pkg.sv
 │   ├── cmxm_fifo.sv
@@ -83,6 +89,17 @@ make SIM=vcs COV=1 SVA=1 cov_report
 ```
 
 编译目录按仿真器、覆盖率、波形和断言开关隔离。例如 VCS 同时开启覆盖率和断言时，覆盖库为 `sim_build/vcs-cov1-waves0-sva/simv.vdb`。复查和生成报告时沿用相同开关。不同配置共用报告输出目录，请先保留需要的报告。Verilator 为二态仿真，涉及 X 态的检查需要 VCS 四态复核。
+
+### 形式验证
+
+在已激活的 Python 环境安装 `pyosys==0.71`，已在 macOS arm64 和 Python 3.11 上验证。
+
+```bash
+python -m pip install -r formal/requirements.txt
+make formal
+```
+
+六组检查依次执行 2 步有界检查、时序归纳和可达性求解。每次运行在 `sim_build/formal/run.*/` 下保存证明日志、见证日志和 VCD 波形。
 
 ### 性能测试
 

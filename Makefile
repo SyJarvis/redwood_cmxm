@@ -102,3 +102,7 @@ cov_report:
 
 clean:
 	+$(COCOTB_MAKE) clean
+
+.PHONY: formal
+formal:
+	python3 formal/run.py $(VERILOG_SOURCES)
