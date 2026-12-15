@@ -1,25 +1,74 @@
 SIM ?= verilator
 TOPLEVEL_LANG ?= verilog
+COV ?= $(if $(filter cov_report,$(MAKECMDGOALS)),1,0)
+WAVES ?= 0
+SIM_BUILD ?= sim_build/$(SIM)-cov$(COV)-waves$(WAVES)
+COCOTB_RESULTS_FILE ?= results.xml
 
-VERILOG_SOURCES += $(PWD)/rtl/cmxm_pkg.sv
-VERILOG_SOURCES += $(PWD)/rtl/cmxm_fifo.sv
-VERILOG_SOURCES += $(PWD)/rtl/cmxm_pe.sv
-VERILOG_SOURCES += $(PWD)/rtl/cmxm_array.sv
-VERILOG_SOURCES += $(PWD)/rtl/cmxm_ctrl.sv
-VERILOG_SOURCES += $(PWD)/rtl/cmxm_top.sv
+VERILOG_SOURCES += $(CURDIR)/rtl/cmxm_pkg.sv
+VERILOG_SOURCES += $(CURDIR)/rtl/cmxm_fifo.sv
+VERILOG_SOURCES += $(CURDIR)/rtl/cmxm_pe.sv
+VERILOG_SOURCES += $(CURDIR)/rtl/cmxm_array.sv
+VERILOG_SOURCES += $(CURDIR)/rtl/cmxm_ctrl.sv
+VERILOG_SOURCES += $(CURDIR)/rtl/cmxm_top.sv
 
 TOPLEVEL = cmxm_top
-MODULE   = test_cmxm
-export PYTHONPATH := $(PWD)/tb:$(PYTHONPATH)
+MODULE = test_cmxm
+export PYTHONPATH := $(CURDIR)/tb:$(PYTHONPATH)
+export PYTHONIOENCODING := utf-8
 
-# 开启全告警检查 + FST 波形转储 + Verilator 代码覆盖率统计
-EXTRA_ARGS += --trace --trace-fst --trace-structs
-EXTRA_ARGS += --coverage
-EXTRA_ARGS += -Wall -Wno-DECLFILENAME
+ifeq ($(SIM),verilator)
+COMPILE_ARGS += -Wall
+ifeq ($(COV),1)
+COMPILE_ARGS += --coverage
+SIM_ARGS += +verilator+coverage+file+$(SIM_BUILD)/coverage.dat
+endif
+ifeq ($(WAVES),1)
+COMPILE_ARGS += --trace-fst --trace-structs
+SIM_ARGS += --trace
+endif
+COVERAGE_CMD = verilator_coverage --annotate cov_annotated $(SIM_BUILD)/coverage.dat
+else ifeq ($(SIM),vcs)
+COCOTB_VENV ?= $(HOME)/venvs/cocotb-vcs
+ifeq ($(COV),1)
+# VCS 在 SIM_BUILD 中编译，编译和运行都需要 -cm。
+EXTRA_ARGS += -cm line+cond+fsm+tgl+branch
+COMPILE_ARGS += -cm_dir simv.vdb
+endif
+COVERAGE_CMD = urg -dir $(SIM_BUILD)/simv.vdb -report urg_report
+else
+$(error 不支持的 SIM=$(SIM)，请用 SIM=verilator 或 SIM=vcs)
+endif
 
-include $(shell cocotb-config --makefiles)/Makefile.sim
+# 让 cocotb-config、仿真器内嵌的 Python 和 XML 检查使用同一环境。
+ifneq ($(COCOTB_VENV),)
+export PATH := $(abspath $(COCOTB_VENV))/bin:$(PATH)
+endif
+export SIM SIM_BUILD VERILOG_SOURCES TOPLEVEL_LANG COMPILE_ARGS SIM_ARGS EXTRA_ARGS
+export CUSTOM_COMPILE_DEPS := $(CURDIR)/Makefile
+export TOPLEVEL MODULE TESTCASE COCOTB_RESULTS_FILE
+# 同时支持 cocotb 1.9 和 2.x。
+export COCOTB_TOPLEVEL = $(TOPLEVEL)
+export COCOTB_TEST_MODULES = $(MODULE)
+export COCOTB_TESTCASE = $(TESTCASE)
 
-# 一键导出人类可读的覆盖率报告
+COCOTB_MAKE = $(MAKE) --no-print-directory -f "$$(cocotb-config --makefiles)/Makefile.sim"
+CHECK = python3 tb/check_results.py "$(COCOTB_RESULTS_FILE)" "$(MODULE)" "$(TESTCASE)"
+
+.PHONY: sim regression check cov_report clean
+sim: regression
+
+# 先清理旧 XML 再启动仿真。cocotb 1.9 可能在用例失败时返回 0。
+regression:
+	$(RM) "$(COCOTB_RESULTS_FILE)"
+	+$(COCOTB_MAKE) "$(COCOTB_RESULTS_FILE)"
+	@$(CHECK)
+
+check:
+	@$(CHECK)
+
 cov_report:
-	verilator_coverage --annotate cov_annotated logs/coverage.dat || \
-	verilator_coverage --annotate cov_annotated coverage.dat
+	$(COVERAGE_CMD)
+
+clean:
+	+$(COCOTB_MAKE) clean

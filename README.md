@@ -1,15 +1,13 @@
+# Redwood CMXM V1
 
-工业界轻量级验证平台的标准（分层验证架构：Golden Model + CMEM Responder + Driver/Monitor/Scoreboard + 协议检查）
+## 1. 概述与设计范围
 
-
-## 1.概述与设计范围
-
-CMXM（Core Matrix Multiply Engine） 是 Redwood 单个 Tile 内的核心张量计算引擎。V1 版本对齐 Redwood Nano 的核心算力配比（单 Tile 64 个 INT8 MAC），采用一套可复用的 $8 \times 8$ INT8 乘加阵列，同时支持 Systolic GEMM（Prefill 阶段）与 高利用率 GEMV（单 Batch Decode 阶段）。
-
+CMXM（Core Matrix Multiply Engine）是 Redwood 单个 Tile 内的矩阵计算引擎。V1 复用一套 $8 \times 8$ INT8 乘加阵列，支持 Prefill 阶段的脉动阵列 GEMM 和单 Batch Decode 阶段的并行 GEMV。接口和数据布局见[规格书](docs/cmxm_spec.md)。
 
 ```
 redwood_cmxm/
 ├── Makefile
+├── requirements.txt
 ├── docs/
 │   └── cmxm_spec.md
 ├── rtl/
@@ -21,12 +19,43 @@ redwood_cmxm/
 │   └── cmxm_top.sv
 └── tb/
     ├── cmxm_model.py      # 位精确 Golden Model + 描述符打包 + 512KB CMEM 模型
-    └── test_cmxm.py       # Driver / Monitor / Scoreboard + VP-01 ~ VP-06 用例
+    ├── test_cmxm.py       # Driver / Monitor / Scoreboard 和 5 个基础用例
+    └── check_results.py   # 核对 XML 用例清单和执行结果
 ```
 
-### 安装仿真器与 Python 验证依赖（Ubuntu / Debian 示例）：
+## 2. 仿真与回归
+
+### 本地 Verilator
+
+需要 GNU Make、C++ 编译器和 Verilator 5.036 及以上版本。本地验证环境为 GNU Make 3.81、Verilator 5.048、Python 3.11、cocotb 2.1.0 和 NumPy 2.4.6。在项目根目录执行以下命令。
+
+```bash
+verilator --version
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+make                     # 等同于 make regression
+make check               # 仅复查当前 results.xml
 ```
-sudo apt update && sudo apt install -y verilator gtkwave make g++
-pip install cocotb numpy pytest
-verilator --version   # 建议 5.008 以上版本，对 SystemVerilog 支持最完善
+
+全量回归每次重新仿真，核对 5 个用例名。XML 缺失、无效、用例遗漏、重复、失败、报错或跳过都会使命令返回非零。修改用例清单时同步更新 `tb/check_results.py`。
+
+```bash
+make MODULE=test_cmxm TESTCASE=test_vp01_corner_shapes
+make WAVES=1 MODULE=test_cmxm TESTCASE=test_vp02_arithmetic_extremes
+make COV=1 regression
+make cov_report          # Verilator 逐行标注输出至 cov_annotated/
 ```
+
+定向仿真会覆盖 `results.xml`，单独复查时需传入相同的 `MODULE` 和 `TESTCASE`。默认关闭波形和覆盖率。Verilator 加 `WAVES=1` 生成 `dump.fst`，建议只对短用例开启。
+### EDA 服务器 VCS
+
+服务器使用 VCS 和 URG V-2023.12-SP2，需可用的许可证与工具路径。默认使用 `~/venvs/cocotb-vcs` 中的 Python 3.11、cocotb 1.9.2 和 NumPy 2.2.6。已有环境无需安装本地依赖，两种后端均可通过 `COCOTB_VENV=/path/to/venv` 指定环境。
+
+```bash
+make SIM=vcs
+make SIM=vcs COV=1 regression
+make SIM=vcs cov_report  # URG 报告输出至 urg_report/
+```
+
+编译目录按仿真器、覆盖率和波形开关隔离。例如 VCS 开启覆盖率时，覆盖库为 `sim_build/vcs-cov1-waves0/simv.vdb`。复查和生成报告时沿用相同开关。不同配置共用报告输出目录，请先保留需要的报告。Verilator 为二态仿真，涉及 X 态的检查需要 VCS 四态复核。

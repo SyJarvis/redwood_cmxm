@@ -1,0 +1,9 @@
+/.venv/
+/tb/__pycache__/
+/sim_build/
+/results.xml
+/dump.fst
+/cov_annotated/
+/urg_report/
+/ucli.key
+/cm.log

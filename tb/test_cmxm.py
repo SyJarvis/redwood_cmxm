@@ -47,7 +47,7 @@ class CmxmTestbench:
         self.cycle_cnt = 0
 
     async def start(self) -> None:
-        cocotb.start_soon(Clock(self.dut.clk, 4, units="ns").start())  # 250 MHz
+        cocotb.start_soon(Clock(self.dut.clk, 4, "ns").start())  # 250 MHz
 
         # 初始化输入信号并复位
         self.dut.rst_n.value = 0
@@ -235,15 +235,23 @@ class CmxmTestbench:
         self.expected_beats.extend(golden_expected_beats(A, B, cfg))
         return cfg
 
-    async def push_tasks(self, cfgs: List[TaskConfig]) -> None:
-        """支持背靠背零气泡连续推送多条任务"""
-        for cfg in cfgs:
+    async def push_tasks(self, cfgs: List[TaskConfig], timeout_cycles: int = 400000) -> None:
+        """背靠背推送多条任务，每条描述符独立限制等待握手的周期数。"""
+        for index, cfg in enumerate(cfgs):
             self.dut.task_valid.value = 1
             self.dut.task_desc.value = cfg.pack_128b()
-            while True:
+            for _ in range(timeout_cycles):
                 await RisingEdge(self.dut.clk)
                 if int(self.dut.task_ready.value) == 1:
                     break
+            else:
+                self.dut.task_valid.value = 0
+                raise TimeoutError(
+                    f"Task handshake timeout after {timeout_cycles} cycles: "
+                    f"index={index} task_id={cfg.task_id} task_ready={self.dut.task_ready.value} "
+                    f"busy={self.dut.busy.value} out_valid={self.dut.out_valid.value} "
+                    f"out_ready={self.dut.out_ready.value} checked_beats={self.checked_beats}"
+                )
         self.dut.task_valid.value = 0
 
     async def wait_all_done(self, expected_task_ids: List[int], timeout_cycles: int = 200000) -> None:
