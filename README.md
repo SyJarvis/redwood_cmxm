@@ -10,6 +10,8 @@ redwood_cmxm/
 ├── requirements.txt
 ├── docs/
 │   ├── cmxm_spec.md
+│   ├── cmxm_verification.md
+│   ├── cmxm_performance.md
 │   └── data/  # 测量数据
 ├── formal/
 │   ├── requirements.txt
@@ -101,7 +103,7 @@ python -m pip install -r formal/requirements.txt
 make formal
 ```
 
-六组检查依次执行 2 步有界检查、时序归纳和可达性求解。每次运行在 `sim_build/formal/run.*/` 下保存证明日志、见证日志和 VCD 波形。
+六组检查依次执行 2 步有界检查、时序归纳和可达性求解。每次运行在 `sim_build/formal/run.*/` 下保存证明日志、见证日志和 VCD 波形。控制、任务与 FIFO 的假设和证明范围见[验证说明](docs/cmxm_verification.md)。
 
 ### SpyGlass 静态检查
 
@@ -114,4 +116,4 @@ make benchmark
 CMXM_BENCH_CSV=benchmark-vcs.csv make SIM=vcs benchmark
 ```
 
-性能测试只运行 `test_performance`，保留功能回归结果。关闭 SVA 时，`benchmark.xml` 和 `benchmark.csv` 默认写入项目根目录。可用环境变量 `CMXM_BENCH_CSV` 指定 CSV 路径。`COV=1` 时性能测试使用带 `-benchmark` 后缀的编译目录，`cov_report` 继续读取功能仿真数据。
+性能测试只运行 `test_performance`，保留功能回归结果。关闭 SVA 时，`benchmark.xml` 和 `benchmark.csv` 默认写入项目根目录。可用环境变量 `CMXM_BENCH_CSV` 指定 CSV 路径。`COV=1` 时性能测试使用带 `-benchmark` 后缀的编译目录，`cov_report` 继续读取功能仿真数据。计数口径见[性能测试说明](docs/cmxm_performance.md)。
