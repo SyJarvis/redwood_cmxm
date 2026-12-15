@@ -2,7 +2,12 @@
 
 ## 1. 概述与设计范围
 
-CMXM（Core Matrix Multiply Engine）是 Redwood 单个 Tile 内的矩阵计算引擎。V1 复用一套 $8 \times 8$ INT8 乘加阵列，支持 Prefill 阶段的脉动阵列 GEMM 和单 Batch Decode 阶段的并行 GEMV。接口和数据布局见[规格书](docs/cmxm_spec.md)。
+CMXM（Core Matrix Multiply Engine）是 Redwood 单个 Tile 内的矩阵计算引擎。V1 复用一套 $8 \times 8$ INT8 乘加阵列，支持 Prefill 阶段的脉动阵列 GEMM 和单 Batch Decode 阶段的并行 GEMV。
+
+- [评审版 PDF](output/pdf/cmxm-v1-review.pdf) 用 8 页概括架构取舍、400 MHz 候选方案和 500 MHz 的时序瓶颈。
+- [架构研究](docs/cmxm_architecture.md)解释两种模式如何复用阵列。接口、描述符和数据布局见[规格书](docs/cmxm_spec.md)。
+- [性能评估](docs/cmxm_evaluation.md)分析吞吐量和瓶颈。例如 `M×N×K = 1×64×4096` 且无反压时，从任务握手到末次输出握手，GEMV 用 4146 拍，GEMM 用 32914 拍。计时口径见[单任务基准](docs/cmxm_performance.md)。
+- 复核结果可查[验证说明](docs/cmxm_verification.md)与[综合、时序和功耗](docs/cmxm_ppa.md)，也可直接用 Python 标准库[复算 P4 七张数据表中的指标](docs/data/README.md)。[补充测量](docs/data/examples/README.md)记录了 192 组排程对照及两条非整块任务的逐拍信号。
 
 ```
 redwood_cmxm/
