@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 900 394" width="900" height="394" role="img" aria-labelledby="title desc">
+  <title id="title">CMXM V1 顶层的任务与数据通路</title>
+  <desc id="desc">控制器从两项任务 FIFO 取描述符，独立发起 A 和 B 读。64 位及 512 位的读数据分别通过四项预取 FIFO 进入同一个 8×8 阵列。无效列清零后，结果和元数据一起进入四项输出 FIFO。下游接收末拍，下一拍报告任务完成。</desc>
+  <defs>
+    <marker id="data" viewBox="0 0 10 10" markerWidth="7" markerHeight="7"
+            refX="9" refY="5" orient="auto"><path fill="#006d62" d="M0 0L10 5L0 10Z"/></marker>
+    <marker id="ctl" viewBox="0 0 10 10" markerWidth="6" markerHeight="6"
+            refX="9" refY="5" orient="auto-start-reverse"><path fill="#935400" d="M0 0L10 5L0 10Z"/></marker>
+  </defs>
+  <style>
+    text {font:16px "PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;fill:#142a42;text-anchor:middle}
+    .title {font-weight:700;font-size:22px;text-anchor:start}
+    .head {font-weight:650;font-size:17px}
+    .small {font-size:15px;fill:#405873}
+    .label {font-size:15px;fill:#814a00}
+    .ext {fill:#f3f6fa;stroke:#c1cfdf}
+    .unit {fill:#edf4ff;stroke:#a4bee6}
+    .array {fill:#e4f5f0;stroke:#82baa9}
+    .state {fill:#fff6e6;stroke:#d6b47a}
+    .wire {fill:none;stroke:#006d62;stroke-width:2.3;marker-end:url(#data)}
+    .control {fill:none;stroke:#935400;stroke-width:1.9;stroke-dasharray:5 3;marker-end:url(#ctl)}
+    .both {marker-start:url(#ctl)}
+  </style>
+  <rect width="900" height="394" fill="#fff"/>
+  <text class="title" x="16" y="30">cmxm_top 的任务与数据通路</text>
+  <path class="wire" d="M510 24h43"/><text x="615" y="30">矩阵与结果</text>
+  <path class="control" d="M710 24h43"/><text x="822" y="30">任务与控制</text>
+
+  <!-- Task buffers and control. Dashed double arrows denote a pair of control directions. -->
+  <rect class="ext" x="16" y="54" width="120" height="76" rx="8"/>
+  <text class="head" x="76" y="84">上游调度器</text>
+  <text class="small" x="76" y="111">128 位描述符</text>
+  <rect class="unit" x="175" y="54" width="127" height="76" rx="8"/>
+  <text class="head" x="238" y="84">任务 FIFO</text>
+  <text x="238" y="111">2 × 128 位</text>
+  <rect class="state" x="342" y="54" width="170" height="76" rx="8"/>
+  <text class="head" x="427" y="84">控制器</text>
+  <text class="small" x="427" y="111">状态、地址与计数</text>
+  <rect class="state" x="591" y="54" width="292" height="76" rx="8"/>
+  <text class="head" x="737" y="84">完成寄存器</text>
+  <text x="737" y="111">下一拍报告 task_done 和 ID</text>
+  <path class="control both" d="M138 92h35"/>
+  <path class="control both" d="M304 92h36"/>
+  <path class="control both" d="M366 132v29H76v46"/>
+  <text class="label" x="210" y="154">两路读请求与授权</text>
+  <path class="control both" d="M396 132v55H238v20"/>
+  <text class="label" x="312" y="181">占用与弹出</text>
+  <path class="control both" d="M436 132v75"/>
+  <text class="label" x="477" y="182">使能与</text><text class="label" x="477" y="200">块完成</text>
+  <path class="control both" d="M492 132v29H621v46"/>
+  <text class="label" x="556" y="154">写入与满标志</text>
+
+  <!-- Two independent read ports converge at the shared array. -->
+  <rect class="ext" x="16" y="209" width="120" height="132" rx="8"/>
+  <path d="M17 275H135" stroke="#c1cfdf"/>
+  <text class="head" x="76" y="237">CMEM A</text><text x="76" y="261">64 位</text>
+  <text class="head" x="76" y="302">CMEM B</text><text x="76" y="326">512 位</text>
+  <rect class="unit" x="175" y="209" width="127" height="132" rx="8"/>
+  <path d="M176 275H301" stroke="#a4bee6"/>
+  <text class="head" x="238" y="237">A 预取 FIFO</text><text x="238" y="261">4 × 64 位</text>
+  <text class="head" x="238" y="302">B 预取 FIFO</text><text x="238" y="326">4 × 512 位</text>
+  <rect class="array" x="342" y="209" width="170" height="132" rx="8"/>
+  <text class="head" x="427" y="237">8×8 PE 阵列</text>
+  <text x="427" y="269">GEMM 本地累加</text>
+  <text x="427" y="295">GEMV 逐列归约</text>
+  <text class="small" x="427" y="324">每行 8 个 INT32</text>
+  <rect class="unit" x="552" y="209" width="142" height="132" rx="8"/>
+  <text class="head" x="623" y="240">无效列清零</text>
+  <path class="wire" d="M623 249v20"/>
+  <text class="head" x="623" y="296">输出 FIFO</text><text x="623" y="322">4 × 269 位</text>
+  <rect class="ext" x="780" y="209" width="103" height="132" rx="8"/>
+  <text class="head" x="831" y="250">下游</text>
+  <text class="head" x="831" y="277">CVXM</text>
+  <text class="small" x="831" y="310">按拍接收</text>
+  <path class="wire" d="M137 242h36"/><path class="wire" d="M137 308h36"/>
+  <path class="wire" d="M303 242h37"/><path class="wire" d="M303 308h37"/>
+  <path class="wire" d="M513 275h37"/><path class="wire" d="M695 258h83"/>
+  <text class="label" x="737" y="297">ready</text>
+  <path class="control" d="M779 308H696"/>
+  <circle cx="737" cy="258" r="4" fill="#935400"/>
+  <path class="control" d="M737 255V132"/>
+  <text class="label" x="809" y="155">末拍握手</text>
+  <text class="small" x="809" y="176">valid、ready</text>
+  <text class="small" x="809" y="196">和 last 均为 1</text>
+  <rect x="16" y="354" width="867" height="37" rx="6" fill="#eef3f8"/>
+  <text x="449" y="379">每个输出槽　256 位结果 + 8 位通道掩码 + 1 位末拍标志 + 4 位任务 ID = 269 位</text>
+</svg>

@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 414" width="900" height="414"
+     role="img" font-size="16" aria-labelledby="title desc" fill="#142a42">
+  <title id="title">单行任务的算力与读带宽</title>
+  <desc id="desc">对 1×64×K 的 GEMM 与 GEMV 分别测量有效 MAC 和 CMEM 读取字节。K 为 4096 时，GEMV 达到 63.23 MAC/拍、71.13 B/拍，GEMM 为 7.96 MAC/拍、15.93 B/拍。</desc>
+  <style>
+    text {font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+    .title {font-size:22px;font-weight:700}
+    .head {font-size:18px;font-weight:650}
+    .sub {font-size:15px;fill:#405873}
+    .grid {fill:none;stroke:#d1dfec;stroke-width:1}
+    .mm {fill:#2454a4}
+    .mv {fill:#006d62}
+    .num {font-size:15px;font-weight:600}
+  </style>
+  <rect width="900" height="414" fill="#fff"/>
+  <text class="title" x="24" y="34">单行任务的算力与读带宽</text>
+  <text class="sub" x="24" y="60">1 × 64 × K，无反压。按接收单条任务至末次输出握手的拍数取平均。</text>
+  <g font-weight="600">
+    <rect class="mm" x="666" y="23" width="18" height="18" rx="2"/>
+    <text class="mm" x="692" y="39">GEMM</text>
+    <rect class="mv" x="782" y="23" width="18" height="18" rx="2"/>
+    <text class="mv" x="808" y="39">GEMV</text>
+  </g>
+  <path class="grid" d="M24 77H876 M450 96V392"/>
+  <g id="mac_per_cycle" text-anchor="middle">
+    <text class="head" x="244" y="108">有效吞吐量（MAC/拍）</text>
+    <path class="grid" d="M60 136h368 M60 190h368 M60 244h368 M60 298h368"/>
+    <path d="M60 352h368" stroke="#829ab2"/>
+    <g class="sub" text-anchor="end">
+      <text x="50" y="357">0</text>
+      <text x="50" y="303">16</text>
+      <text x="50" y="249">32</text>
+      <text x="50" y="195">48</text>
+      <text x="50" y="141">64</text>
+    </g>
+    <g id="mac_per_cycle-k8">
+      <text x="106" y="376">8</text>
+      <g class="mm">
+        <rect x="70" y="343.77" width="30" height="8.23" rx="1.5"/>
+        <text class="num" x="85" y="337.77">2.44</text>
+      </g>
+      <g class="mv">
+        <rect x="112" y="322.21" width="30" height="29.79" rx="1.5"/>
+        <text class="num" x="127" y="316.21">8.83</text>
+      </g>
+    </g>
+    <g id="mac_per_cycle-k64">
+      <text x="198" y="376">64</text>
+      <g class="mm">
+        <rect x="162" y="330.99" width="30" height="21.01" rx="1.5"/>
+        <text class="num" x="177" y="324.99">6.22</text>
+      </g>
+      <g class="mv">
+        <rect x="204" y="230.74" width="30" height="121.26" rx="1.5"/>
+        <text class="num" x="219" y="224.74">35.93</text>
+      </g>
+    </g>
+    <g id="mac_per_cycle-k512">
+      <text x="290" y="376">512</text>
+      <g class="mm">
+        <rect x="254" y="325.93" width="30" height="26.07" rx="1.5"/>
+        <text class="num" x="269" y="319.93">7.72</text>
+      </g>
+      <g class="mv">
+        <rect x="296" y="155.22" width="30" height="196.78" rx="1.5"/>
+        <text class="num" x="311" y="149.22">58.31</text>
+      </g>
+    </g>
+    <g id="mac_per_cycle-k4096">
+      <text x="382" y="376">4096</text>
+      <g class="mm">
+        <rect x="346" y="325.12" width="30" height="26.88" rx="1.5"/>
+        <text class="num" x="361" y="319.12">7.96</text>
+      </g>
+      <g class="mv">
+        <rect x="388" y="138.60" width="30" height="213.40" rx="1.5"/>
+        <text class="num" x="403" y="132.60">63.23</text>
+      </g>
+    </g>
+    <text class="sub" x="244" y="401">内积长度 K</text>
+  </g>
+  <g id="read_Bpc" text-anchor="middle">
+    <text class="head" x="689" y="108">CMEM 两口平均读量（B/拍）</text>
+    <path class="grid" d="M505 136h368 M505 190h368 M505 244h368 M505 298h368"/>
+    <path d="M505 352h368" stroke="#829ab2"/>
+    <g class="sub" text-anchor="end">
+      <text x="495" y="357">0</text>
+      <text x="495" y="303">18</text>
+      <text x="495" y="249">36</text>
+      <text x="495" y="195">54</text>
+      <text x="495" y="141">72</text>
+    </g>
+    <g id="read_Bpc-k8">
+      <text x="551" y="376">8</text>
+      <g class="mm">
+        <rect x="515" y="337.37" width="30" height="14.63" rx="1.5"/>
+        <text class="num" x="530" y="331.37">4.88</text>
+      </g>
+      <g class="mv">
+        <rect x="557" y="322.21" width="30" height="29.79" rx="1.5"/>
+        <text class="num" x="572" y="316.21">9.93</text>
+      </g>
+    </g>
+    <g id="read_Bpc-k64">
+      <text x="643" y="376">64</text>
+      <g class="mm">
+        <rect x="607" y="314.65" width="30" height="37.35" rx="1.5"/>
+        <text class="num" x="622" y="308.65">12.45</text>
+      </g>
+      <g class="mv">
+        <rect x="649" y="230.74" width="30" height="121.26" rx="1.5"/>
+        <text class="num" x="664" y="224.74">40.42</text>
+      </g>
+    </g>
+    <g id="read_Bpc-k512">
+      <text x="735" y="376">512</text>
+      <g class="mm">
+        <rect x="699" y="305.65" width="30" height="46.35" rx="1.5"/>
+        <text class="num" x="714" y="299.65">15.45</text>
+      </g>
+      <g class="mv">
+        <rect x="741" y="155.22" width="30" height="196.78" rx="1.5"/>
+        <text class="num" x="756" y="149.22">65.59</text>
+      </g>
+    </g>
+    <g id="read_Bpc-k4096">
+      <text x="827" y="376">4096</text>
+      <g class="mm">
+        <rect x="791" y="304.21" width="30" height="47.79" rx="1.5"/>
+        <text class="num" x="806" y="298.21">15.93</text>
+      </g>
+      <g class="mv">
+        <rect x="833" y="138.60" width="30" height="213.40" rx="1.5"/>
+        <text class="num" x="848" y="132.60">71.13</text>
+      </g>
+    </g>
+    <text class="sub" x="689" y="401">内积长度 K</text>
+  </g>
+</svg>

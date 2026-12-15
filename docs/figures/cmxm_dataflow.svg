@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 900 554" width="900" height="554" role="img" aria-labelledby="title desc">
+  <title id="title">CMXM V1 的同一组 64 个乘法器如何处理两种末块</title>
+  <desc id="desc">N 为 13，K 为 19。左图跟踪 M 为 15 的 GEMM 末块中 k 为 18 的波前，7 行 5 列有效，PE(6,4) 产生 D[14,12]。右图为单行 GEMV 的末组，3 个 K 分量和 5 列有效，PE(2,4) 的乘积参与 D[0,12] 的列归约。两图均用 0x1F 输出掩码。</desc>
+  <style>
+    text {font: 16px "PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;fill:#142a42}
+    .title {font-size:22px;font-weight:700}
+    .head {font-size:19px;font-weight:650}
+    .sub {fill:#405873;font-size:15px}
+    .axis {fill:#405873;font-size:14px;text-anchor:middle}
+    .bold {font-weight:650}
+    .mm {fill:#2454a4}
+    .mv {fill:#006d62}
+    .frame {fill:#fff;stroke:#c3d3e3;stroke-width:1.2}
+    .pad {fill:#e1e8f0}
+    .lead {fill:none;stroke:#935400;stroke-width:2}
+    .picked {fill:#935400;font-weight:650}
+  </style>
+  <defs>
+    <!-- 25 px pitch, five live columns in the second N tile. -->
+    <rect id="pe" width="21" height="21" rx="3"/>
+    <g id="five">
+      <use xlink:href="#pe"/><use xlink:href="#pe" x="25"/><use xlink:href="#pe" x="50"/>
+      <use xlink:href="#pe" x="75"/><use xlink:href="#pe" x="100"/>
+    </g>
+    <g id="row">
+      <use xlink:href="#five"/>
+      <g class="pad">
+        <use xlink:href="#pe" x="125"/><use xlink:href="#pe" x="150"/><use xlink:href="#pe" x="175"/>
+      </g>
+    </g>
+    <g id="columns">
+      <text class="axis" x="-26" y="-12">n</text>
+      <text class="axis" x="10.5" y="-12">8</text><text class="axis" x="35.5" y="-12">9</text>
+      <text class="axis" x="60.5" y="-12">10</text>
+      <text class="axis" x="85.5" y="-12">11</text><text class="axis" x="110.5" y="-12">12</text>
+      <text class="axis" x="135.5" y="-12">–</text><text class="axis" x="160.5" y="-12">–</text>
+      <text class="axis" x="185.5" y="-12">–</text>
+    </g>
+    <g id="mark">
+      <rect x="0.5" y="0.5" width="20" height="20" rx="3" fill="#fff0d7" stroke="#935400" stroke-width="2"/>
+      <circle cx="10.5" cy="10.5" r="3.5" fill="#935400"/>
+      <path class="lead" d="M21 10.5H103"/>
+    </g>
+  </defs>
+  <rect width="900" height="554" fill="#fff"/>
+  <text class="title" x="17" y="30">同一组 64 个乘法器，两种行映射</text>
+  <text class="sub" x="882" y="29" text-anchor="end">N = 13，K = 19　末列块对应 n = 8 至 12</text>
+  <rect x="14" y="45" width="872" height="42" rx="6" fill="#eef3f8"/>
+  <text class="bold" x="36" y="72">A 口 64 位，每次 8 B</text>
+  <text class="bold" x="277" y="72">B 口 512 位，每次 64 B</text>
+  <text x="862" y="72" text-anchor="end">每路缓存和在途读共用 4 个槽位</text>
+
+  <!-- Local coordinates of the two grids are identical. Indices start at zero. -->
+  <g transform="translate(14 101)">
+    <rect class="frame" x="0" y="0" width="427" height="348" rx="9"/>
+    <text class="head mm" x="17" y="30">GEMM　行对应 m，列对应 n</text>
+    <text class="sub" x="17" y="57">M = 15，跟踪 k = 18 的波前，取 B 块内子行 2</text>
+    <g transform="translate(89 99)">
+      <use xlink:href="#columns"/>
+      <g fill="#8eb5ef">
+        <use xlink:href="#row"/><use xlink:href="#row" y="25"/><use xlink:href="#row" y="50"/>
+        <use xlink:href="#row" y="75"/><use xlink:href="#row" y="100"/><use xlink:href="#row" y="125"/>
+        <use xlink:href="#row" y="150"/><use class="pad" xlink:href="#row" y="175"/>
+      </g>
+      <g text-anchor="end">
+        <text x="-12" y="16">m = 8</text><text x="-12" y="41">9</text><text x="-12" y="66">10</text>
+        <text x="-12" y="91">11</text><text x="-12" y="116">12</text><text x="-12" y="141">13</text>
+        <text x="-12" y="166">14</text><text x="-12" y="191">–</text>
+      </g>
+      <use xlink:href="#mark" x="100" y="150"/>
+    </g>
+    <text class="mm bold" x="302" y="121">A 向右接力</text>
+    <text class="mm bold" x="302" y="149">B 向下接力</text>
+    <text class="sub" x="302" y="181">每格累加</text>
+    <text class="sub" x="302" y="203">一个输出</text>
+    <text class="picked" x="302" y="265">PE(6,4)</text>
+    <text class="sub" x="302" y="289">D[14,12]</text>
+    <path d="M18 309H409" stroke="#d1dfec"/>
+    <text class="mm bold" x="214" y="334" text-anchor="middle">7 行 × 5 列有效结果，按行排空 7 拍</text>
+  </g>
+  <g transform="translate(459 101)">
+    <rect class="frame" x="0" y="0" width="427" height="348" rx="9"/>
+    <text class="head mv" x="17" y="30">GEMV　行对应 k，列对应 n</text>
+    <text class="sub" x="17" y="57">M = 1，末组使用整个 B 块，K 掩码为 0x07</text>
+    <g transform="translate(89 99)">
+      <use xlink:href="#columns"/>
+      <g fill="#68c2b0">
+        <use xlink:href="#row"/><use xlink:href="#row" y="25"/><use xlink:href="#row" y="50"/>
+      </g>
+      <g class="pad">
+        <use xlink:href="#row" y="75"/><use xlink:href="#row" y="100"/><use xlink:href="#row" y="125"/>
+        <use xlink:href="#row" y="150"/><use xlink:href="#row" y="175"/>
+      </g>
+      <g text-anchor="end">
+        <text x="-12" y="16">k = 16</text><text x="-12" y="41">17</text><text x="-12" y="66">18</text>
+        <text x="-12" y="91">–</text><text x="-12" y="116">–</text><text x="-12" y="141">–</text>
+        <text x="-12" y="166">–</text><text x="-12" y="191">–</text>
+      </g>
+      <use xlink:href="#mark" x="100" y="50"/>
+    </g>
+    <text class="picked" x="302" y="165">PE(2,4)</text>
+    <text class="sub" x="302" y="189">贡献给 D[0,12]</text>
+    <text class="mv bold" x="302" y="225">A 按行广播</text>
+    <text class="mv bold" x="302" y="253">B 逐格直入</text>
+    <text class="sub" x="302" y="285">逐列归约</text>
+    <path d="M18 309H409" stroke="#d1dfec"/>
+    <text class="mv bold" x="214" y="334" text-anchor="middle">末组 3 × 5 个有效乘积，整块输出 1 拍</text>
+  </g>
+
+  <g stroke="#52677e" stroke-width="1.8" fill="#52677e">
+    <path d="M228 449v14m445-14v14"/><path d="M223 460l5 6 5-6zM668 460l5 6 5-6z"/>
+  </g>
+  <rect x="14" y="469" width="872" height="42" rx="6" fill="#eef3f8"/>
+  <text class="bold" x="450" y="496" text-anchor="middle">共享输出 FIFO　深度 4 拍　每拍 8 个 INT32　本例末列块的 out_lane_mask = 0x1F</text>
+  <rect x="17" y="525" width="15" height="15" rx="2" class="pad"/>
+  <text class="sub" x="41" y="539">灰格不贡献有效输出。图示逻辑映射，GEMM 同一 k 在不同拍到达各格。</text>
+  <text class="picked" x="877" y="539" text-anchor="end">标记格使用 B[18,12]</text>
+</svg>

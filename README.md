@@ -10,10 +10,13 @@ redwood_cmxm/
 ├── requirements.txt
 ├── docs/
 │   ├── cmxm_spec.md
+│   ├── cmxm_architecture.md
 │   ├── cmxm_verification.md
 │   ├── cmxm_performance.md
+│   ├── cmxm_evaluation.md
 │   ├── cmxm_ppa.md
-│   └── data/  # 测量数据
+│   ├── figures/           # 文档插图
+│   └── data/              # CSV 数据表及复算示例
 ├── formal/
 │   ├── requirements.txt
 │   ├── run.py

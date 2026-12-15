@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 403" width="900" height="403"
+     role="img" font-size="16" aria-labelledby="title desc" fill="#142a42">
+  <title id="title">d1500 的建立违例分布</title>
+  <desc id="desc">每个采样周期的违例端点按 PE 累加寄存器和 GEMV 第一级加法树分类。2.250 ns 时已涉及全部 64 个 PE。2.000 ns 时分别有 1414 和 259 个端点违例。</desc>
+  <style>
+    text {font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+    .title {font-size:22px;font-weight:700}
+    .head {font-size:18px;font-weight:650}
+    .sub {font-size:15px;fill:#405873}
+    .grid {fill:none;stroke:#d1dfec;stroke-width:1}
+    .mm {fill:#2454a4}
+    .mv {fill:#006d62}
+    .num {font-size:15px;font-weight:600}
+  </style>
+  <rect width="900" height="403" fill="#fff"/>
+  <text class="title" x="24" y="34">d1500 的建立违例分布</text>
+  <text class="sub" x="24" y="60">同一周期的复测只计一次。最右列统计累加寄存器出现违例的 PE 数。</text>
+  <path class="grid" d="M24 78H876 M24 115H876"/>
+  <g font-weight="600" text-anchor="middle">
+    <text x="62" y="102">周期 (ns)</text>
+    <text x="158" y="102">频率 (MHz)</text>
+    <text x="393" y="102">建立违例端点数（个）</text>
+    <text x="635" y="102" class="mm">PE 累加</text>
+    <text x="713" y="102" class="mv">s1_sum</text>
+    <text x="785" y="102">合计</text>
+    <text x="851" y="102">PE 数</text>
+  </g>
+  <rect x="24" y="332" width="852" height="36" rx="3" fill="#f0f5fb"/>
+  <path class="grid" d="M213 116V371 M319 116V371 M425 116V371 M531 116V371"/>
+  <g text-anchor="middle" class="sub">
+    <text x="213" y="391">0</text>
+    <text x="319" y="391">500</text>
+    <text x="425" y="391">1000</text>
+    <text x="531" y="391">1500</text>
+  </g>
+  <g id="ps2301" text-anchor="middle">
+    <text x="62" y="140">2.301</text>
+    <text x="158" y="140">434.59</text>
+    <rect class="mm" x="213" y="124" width="0.000" height="20"/>
+    <rect class="mv" x="213.000" y="124" width="0.000" height="20"/>
+    <text class="mm" x="635" y="140">0</text>
+    <text class="mv" x="713" y="140">0</text>
+    <text font-weight="700" x="785" y="140">0</text>
+    <text x="851" y="140">0</text>
+  </g>
+  <g id="ps2300" text-anchor="middle">
+    <text x="62" y="176">2.300</text>
+    <text x="158" y="176">434.78</text>
+    <rect class="mm" x="213" y="160" width="1.272" height="20"/>
+    <rect class="mv" x="214.272" y="160" width="0.000" height="20"/>
+    <text class="mm" x="635" y="176">6</text>
+    <text class="mv" x="713" y="176">0</text>
+    <text font-weight="700" x="785" y="176">6</text>
+    <text x="851" y="176">3</text>
+  </g>
+  <g id="ps2299" text-anchor="middle">
+    <text x="62" y="212">2.299</text>
+    <text x="158" y="212">434.97</text>
+    <rect class="mm" x="213" y="196" width="3.816" height="20"/>
+    <rect class="mv" x="216.816" y="196" width="0.000" height="20"/>
+    <text class="mm" x="635" y="212">18</text>
+    <text class="mv" x="713" y="212">0</text>
+    <text font-weight="700" x="785" y="212">18</text>
+    <text x="851" y="212">7</text>
+  </g>
+  <g id="ps2250" text-anchor="middle">
+    <text x="62" y="248">2.250</text>
+    <text x="158" y="248">444.44</text>
+    <rect class="mm" x="213" y="232" width="121.688" height="20"/>
+    <rect class="mv" x="334.688" y="232" width="0.848" height="20"/>
+    <text class="mm" x="635" y="248">574</text>
+    <text class="mv" x="713" y="248">4</text>
+    <text font-weight="700" x="785" y="248">578</text>
+    <text x="851" y="248">64</text>
+  </g>
+  <g id="ps2200" text-anchor="middle">
+    <text x="62" y="284">2.200</text>
+    <text x="158" y="284">454.55</text>
+    <rect class="mm" x="213" y="268" width="213.060" height="20"/>
+    <rect class="mv" x="426.060" y="268" width="15.264" height="20"/>
+    <text class="mm" x="635" y="284">1005</text>
+    <text class="mv" x="713" y="284">72</text>
+    <text font-weight="700" x="785" y="284">1077</text>
+    <text x="851" y="284">64</text>
+  </g>
+  <g id="ps2100" text-anchor="middle">
+    <text x="62" y="320">2.100</text>
+    <text x="158" y="320">476.19</text>
+    <rect class="mm" x="213" y="304" width="275.176" height="20"/>
+    <rect class="mv" x="488.176" y="304" width="45.368" height="20"/>
+    <text class="mm" x="635" y="320">1298</text>
+    <text class="mv" x="713" y="320">214</text>
+    <text font-weight="700" x="785" y="320">1512</text>
+    <text x="851" y="320">64</text>
+  </g>
+  <g id="ps2000" text-anchor="middle">
+    <text x="62" y="356">2.000</text>
+    <text x="158" y="356">500.00</text>
+    <rect class="mm" x="213" y="340" width="299.768" height="20"/>
+    <rect class="mv" x="512.768" y="340" width="54.908" height="20"/>
+    <text class="mm" x="635" y="356">1414</text>
+    <text class="mv" x="713" y="356">259</text>
+    <text font-weight="700" x="785" y="356">1673</text>
+    <text x="851" y="356">64</text>
+  </g>
+</svg>
