@@ -19,6 +19,7 @@ redwood_cmxm/
 │   └── cmxm_top.sv
 └── tb/
     ├── cmxm_model.py      # 位精确 Golden Model + 描述符打包 + 512KB CMEM 模型
+    ├── cmxm_protocol_sva.sv  # 仿真专用协议断言
     ├── test_cmxm.py       # Driver / Monitor / Scoreboard 和 5 个基础用例
     ├── test_cmxm_extra.py # 请求时序、边界、复位、地址和队列饱和等 7 个扩展用例
     └── check_results.py   # 核对 XML 用例清单和执行结果
@@ -49,6 +50,20 @@ make cov_report          # Verilator 逐行标注输出至 cov_annotated/
 ```
 
 定向仿真会覆盖 `results.xml`，单独复查时需传入相同的 `MODULE` 和 `TESTCASE`。默认关闭波形和覆盖率。Verilator 加 `WAVES=1` 生成 `dump.fst`，建议只对短用例开启。
+
+### 协议断言
+
+`make assertions` 等同于 `make SVA=1 regression`，将 39 条 SystemVerilog 断言绑定到 `cmxm_top`。默认回归不加载检查器。
+
+```bash
+make assertions
+make SVA=1 check         # 复查断言日志和功能 XML
+make COV=1 assertions
+make COV=1 SVA=1 cov_report
+```
+
+启用 SVA 后，功能日志和 XML 默认保存在 `sim_build/verilator-cov0-waves0-sva/` 下的 `results.log` 和 `results.xml`。检查要求日志中恰有一次 `CMXM_PROTOCOL_SVA_ACTIVE` 且无断言失败。
+
 ### EDA 服务器 VCS
 
 服务器使用 VCS 和 URG V-2023.12-SP2，需可用的许可证与工具路径。默认使用 `~/venvs/cocotb-vcs` 中的 Python 3.11、cocotb 1.9.2 和 NumPy 2.2.6。已有环境无需安装本地依赖，两种后端均可通过 `COCOTB_VENV=/path/to/venv` 指定环境。
@@ -57,6 +72,10 @@ make cov_report          # Verilator 逐行标注输出至 cov_annotated/
 make SIM=vcs
 make SIM=vcs COV=1 regression
 make SIM=vcs cov_report  # URG 报告输出至 urg_report/
+make SIM=vcs assertions
+make SIM=vcs SVA=1 check
+make SIM=vcs COV=1 assertions
+make SIM=vcs COV=1 SVA=1 cov_report
 ```
 
-编译目录按仿真器、覆盖率和波形开关隔离。例如 VCS 开启覆盖率时，覆盖库为 `sim_build/vcs-cov1-waves0/simv.vdb`。复查和生成报告时沿用相同开关。不同配置共用报告输出目录，请先保留需要的报告。Verilator 为二态仿真，涉及 X 态的检查需要 VCS 四态复核。
+编译目录按仿真器、覆盖率、波形和断言开关隔离。例如 VCS 同时开启覆盖率和断言时，覆盖库为 `sim_build/vcs-cov1-waves0-sva/simv.vdb`。复查和生成报告时沿用相同开关。不同配置共用报告输出目录，请先保留需要的报告。Verilator 为二态仿真，涉及 X 态的检查需要 VCS 四态复核。

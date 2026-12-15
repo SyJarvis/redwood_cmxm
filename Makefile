@@ -2,8 +2,11 @@ SIM ?= verilator
 TOPLEVEL_LANG ?= verilog
 COV ?= $(if $(filter cov_report,$(MAKECMDGOALS)),1,0)
 WAVES ?= 0
-SIM_BUILD ?= sim_build/$(SIM)-cov$(COV)-waves$(WAVES)
-COCOTB_RESULTS_FILE ?= results.xml
+ifneq ($(filter assertions,$(MAKECMDGOALS)),)
+override SVA = 1
+endif
+SIM_BUILD ?= sim_build/$(SIM)-cov$(COV)-waves$(WAVES)$(if $(filter 1,$(SVA)),-sva)
+COCOTB_RESULTS_FILE ?= $(SVA_DIR)results.xml
 
 VERILOG_SOURCES += $(CURDIR)/rtl/cmxm_pkg.sv
 VERILOG_SOURCES += $(CURDIR)/rtl/cmxm_fifo.sv
@@ -19,6 +22,9 @@ export PYTHONIOENCODING := utf-8
 
 ifeq ($(SIM),verilator)
 COMPILE_ARGS += -Wall
+ifeq ($(SVA),1)
+COMPILE_ARGS += --assert
+endif
 ifeq ($(COV),1)
 COMPILE_ARGS += --coverage
 SIM_ARGS += +verilator+coverage+file+$(SIM_BUILD)/coverage.dat
@@ -52,16 +58,33 @@ export COCOTB_TOPLEVEL = $(TOPLEVEL)
 export COCOTB_TEST_MODULES = $(MODULE)
 export COCOTB_TESTCASE = $(TESTCASE)
 
-COCOTB_MAKE = $(MAKE) --no-print-directory -f "$$(cocotb-config --makefiles)/Makefile.sim"
-CHECK = python3 tb/check_results.py "$(COCOTB_RESULTS_FILE)" "$(MODULE)" "$(TESTCASE)"
+ifeq ($(SVA),1)
+SVA_DIR = $(SIM_BUILD)/
+SVA_LOG = $(SVA_DIR)$(basename $(notdir $(COCOTB_RESULTS_FILE))).log
+# 只对仿真追加 bind 文件。
+regression: VERILOG_SOURCES += $(CURDIR)/tb/cmxm_protocol_sva.sv
+CHECK_SVA = awk '/^CMXM_PROTOCOL_SVA_ACTIVE$$/ { active++ } \
+	/CMXM_SVA_|Assertion failed|Fatal:|%Error|^make.*\(ignored\)/ { failed = 1 } \
+	END { if (active != 1 || failed) { print "SVA 启动标记异常或仿真失败，请检查", FILENAME; exit 1 } }' "$(SVA_LOG)" &&
+endif
 
-.PHONY: sim regression check cov_report clean
-sim: regression
+COCOTB_MAKE = $(MAKE) --no-print-directory -f "$$(cocotb-config --makefiles)/Makefile.sim"
+CHECK = $(CHECK_SVA) python3 tb/check_results.py "$(COCOTB_RESULTS_FILE)" "$(MODULE)" "$(TESTCASE)"
+
+.PHONY: sim assertions regression check cov_report clean
+sim assertions: regression
 
 # 先清理旧 XML 再启动仿真。cocotb 1.9 可能在用例失败时返回 0。
 regression:
 	$(RM) "$(COCOTB_RESULTS_FILE)"
+ifeq ($(SVA),1)
+	@mkdir -p "$(SIM_BUILD)"
+	+@rc=0; $(COCOTB_MAKE) "$(COCOTB_RESULTS_FILE)" > "$(SVA_LOG)" 2>&1 || rc=$$?; \
+	if [ "$$rc" -ne 0 ]; then echo "CMXM_SVA_RUN_FAILED rc=$$rc" >> "$(SVA_LOG)"; fi; \
+	cat "$(SVA_LOG)"; exit "$$rc"
+else
 	+$(COCOTB_MAKE) "$(COCOTB_RESULTS_FILE)"
+endif
 	@$(CHECK)
 
 check:
