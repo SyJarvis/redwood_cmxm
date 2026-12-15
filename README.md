@@ -17,6 +17,8 @@ redwood_cmxm/
 │   ├── cmxm_control.sv    # 控制与预取
 │   ├── cmxm_tasks.sv      # 任务数量、顺序及完成时序
 │   └── cmxm_fifos.sv      # 4 种实际 FIFO 配置
+├── scripts/
+│   └── cmxm_lint.tcl
 ├── rtl/
 │   ├── cmxm_pkg.sv
 │   ├── cmxm_fifo.sv
@@ -100,6 +102,10 @@ make formal
 ```
 
 六组检查依次执行 2 步有界检查、时序归纳和可达性求解。每次运行在 `sim_build/formal/run.*/` 下保存证明日志、见证日志和 VCD 波形。
+
+### SpyGlass 静态检查
+
+在已配置 `sg_shell`、`SPYGLASS_HOME` 和许可证的 EDA 环境中运行 `make spyglass`，无需激活 cocotb。目标使用与仿真相同的 RTL 清单执行 `lint/lint_rtl`。每次新建 `sim_build/spyglass.XXXXXXXX/`，保留工程、`cmxm_lint.f`、`sg_run.log` 和 `sg_shell.log`。工具执行失败、缺少有效摘要或出现 Fatal、Error 时命令返回非零，请按终端提示查看日志。
 
 ### 性能测试
 

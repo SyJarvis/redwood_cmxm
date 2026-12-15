@@ -62,7 +62,7 @@ ifeq ($(SVA),1)
 SVA_DIR = $(SIM_BUILD)/
 SVA_LOG = $(SVA_DIR)$(basename $(notdir $(COCOTB_RESULTS_FILE))).log
 export CMXM_BENCH_CSV ?= $(SVA_DIR)benchmark.csv
-# 只对仿真追加 bind 文件。
+# 只对仿真追加 bind 文件，SpyGlass 仍读取纯 RTL。
 regression benchmark: VERILOG_SOURCES += $(CURDIR)/tb/cmxm_protocol_sva.sv
 CHECK_SVA = awk '/^CMXM_PROTOCOL_SVA_ACTIVE$$/ { active++ } \
 	/CMXM_SVA_|Assertion failed|Fatal:|%Error|^make.*\(ignored\)/ { failed = 1 } \
@@ -106,3 +106,17 @@ clean:
 .PHONY: formal
 formal:
 	python3 formal/run.py $(VERILOG_SOURCES)
+
+.PHONY: spyglass
+spyglass: scripts/cmxm_lint.tcl
+	@set -e; \
+	mkdir -p sim_build; \
+	work=$$(mktemp -d sim_build/spyglass.XXXXXXXX); \
+	echo "SpyGlass 日志 $$work/sg_run.log"; \
+	printf '%s\n' $(VERILOG_SOURCES) > "$$work/cmxm_lint.f"; \
+	cp "$<" "$$work/"; \
+	cd "$$work"; \
+	sg_shell -tcl cmxm_lint.tcl -shell_log_file sg_shell.log > sg_run.log 2>&1; \
+	awk '/Reported Messages:/ { print; $$1 = $$1; seen = 1; \
+	    if ($$0 !~ /Reported Messages: 0 Fatals?, 0 Errors?, [0-9]+ Warnings?, [0-9]+ Infos?$$/) bad = 1 \
+	} END { exit (!seen || bad) }' sg_run.log
