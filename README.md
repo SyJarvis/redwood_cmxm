@@ -12,6 +12,7 @@ redwood_cmxm/
 │   ├── cmxm_spec.md
 │   ├── cmxm_verification.md
 │   ├── cmxm_performance.md
+│   ├── cmxm_ppa.md
 │   └── data/  # 测量数据
 ├── formal/
 │   ├── requirements.txt
@@ -124,3 +125,9 @@ CMXM_BENCH_CSV=benchmark-vcs.csv make SIM=vcs benchmark
 ```
 
 性能测试只运行 `test_performance`，保留功能回归结果。关闭 SVA 时，`benchmark.xml` 和 `benchmark.csv` 默认写入项目根目录。可用环境变量 `CMXM_BENCH_CSV` 指定 CSV 路径。`COV=1` 时性能测试使用带 `-benchmark` 后缀的编译目录，`cov_report` 继续读取功能仿真数据。计数口径见[性能测试说明](docs/cmxm_performance.md)。
+
+## 3. 综合、时序与功耗
+
+[Nangate45 典型角结果与复现步骤](docs/cmxm_ppa.md)对比了同一份 RTL 在八个综合目标下的表现。布线前估算中，400 MHz 可优先考虑 `d1750`，建立裕量 +144.461 ps，GEMM 窗口平均功耗 52.975 mW，折合 2.490 pJ/MAC。若优先考虑时序裕量，`d1500` 在 400 MHz 下有 +199.411 ps，最高通过 434.59 MHz 时仅剩 +0.412 ps。
+
+按说明准备目标库和单元模型，用 `make synth` 综合，`make sta` 对同一网表扫频，`make power` 运行 VCS 门级仿真和 PrimeTime PX 分析。结果保存在 `sim_build/` 下的独立目录。参考库仅供研究与流程验证。
